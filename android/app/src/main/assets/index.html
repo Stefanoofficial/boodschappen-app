@@ -19632,8 +19632,8 @@ body.dark-theme .mbConsentLinks button{background:#2c3b31;color:#9fd3ac}body.dar
       '<span class="seTip">Of typ hierboven wat je nodig hebt, of scan een barcode met <i class="fa-solid fa-barcode" aria-hidden="true"></i>.</span>';
     seBind(d);
     d.querySelector(".seDeals").onclick=function(e){e.stopPropagation();try{if(typeof window.openFolder==="function")window.openFolder();}catch(_){}};
-    d.querySelector(".seRecipes").onclick=function(e){e.stopPropagation();try{if(typeof showOverviewView==="function")showOverviewView();}catch(_){}
-      setTimeout(function(){var t=document.querySelector('.ovTile[data-k="rec"]');if(t)t.click();},60);};
+    d.querySelector(".seRecipes").onclick=function(e){e.stopPropagation();var done=false;try{if(window.__ovOpenTile)done=window.__ovOpenTile("rec");}catch(_){}
+      if(!done){try{if(typeof showOverviewView==="function")showOverviewView();}catch(_){}setTimeout(function(){var t=document.querySelector('.ovTile[data-k="rec"]');if(t)t.click();},60);}};
     /* Vaste gebruiker: eigen producten en de vorige lijst */
     (async function(){
       var freq=[];try{if(window.__frequentLoad)freq=await window.__frequentLoad();}catch(_){}
@@ -21579,6 +21579,7 @@ body.dark-theme .budgetToFolder{background:#24342a;border-color:#34443a;color:#c
     {k:"bud",name:"Budget",ic:"fa-wallet",cls:"ic-bud",lock:"Houd je uitgaven bij",info:budInfo,panel:"budgetPlannerPanel",fn:"toggleBudgetPlanner",tab:"budget"},
     {k:"pan",name:"Voorraad",ic:"fa-cube",cls:"ic-pan",lock:"Weet wat je thuis hebt",info:panInfo,panel:"pantryPanel",fn:"togglePantry",pantry:true}
   ];
+  window.__ovOpenTile=function(k){var t=TILES.filter(function(x){return x.k===k;})[0];if(!t)return false;var ok=t.pantry?pantryOk():pro();openPanel(ok?t:null);return true;};
   function openPanel(t){
     // Eerst alles wat eerder open stond sluiten en het juiste onderdeel klaarzetten, dán pas het scherm tonen.
     // Anders zie je even het vorige onderdeel voordat het juiste verschijnt.
