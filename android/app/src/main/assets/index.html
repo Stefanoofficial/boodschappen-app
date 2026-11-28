@@ -6459,6 +6459,27 @@ body.dark-theme .mbThemeRow.sel{box-shadow:inset 0 0 0 2px rgba(191,227,200,.35)
 .listEmptyHint strong{font-size:17px;color:#2f4a38}
 .listEmptyHint b{color:#2f4a38}
 .listEmptyIcon{width:54px;height:54px;border-radius:50%;background:#e4f3e8;color:#3f7a50;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:4px}
+.listEmptyHint.smartEmpty{align-items:stretch;text-align:left;gap:10px;padding:10px 2px 14px}
+.smartEmpty .seCard{background:#fff;border-radius:20px;padding:16px 14px;box-shadow:0 4px 14px rgba(20,60,30,.07);display:flex;flex-direction:column;gap:2px}
+.smartEmpty .seTitle{text-align:center;font-size:17px;color:#2f4a38}
+.smartEmpty .seSub{text-align:center;font-size:13px;color:#6b7d72;margin-bottom:8px}
+.smartEmpty .seLabel{font-size:11px;font-weight:800;letter-spacing:.08em;color:#7a8a80;margin:2px 0 6px}
+.smartEmpty .seChips{display:flex;flex-wrap:wrap;gap:7px}
+.smartEmpty .seChip .fIcon{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.smartEmpty .seChip .fIcon img,.smartEmpty .seChip .fIcon svg{width:22px!important;height:22px!important;object-fit:contain;max-width:22px}
+.smartEmpty .seChip.added{background:#14a64a;border-color:#14a64a;color:#fff}
+.smartEmpty .seActs{display:flex;flex-direction:column;gap:8px}
+.smartEmpty .seAct{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:18px;padding:12px 14px;box-shadow:0 4px 14px rgba(20,60,30,.06);text-align:left;font:inherit;color:#2f4a38;cursor:pointer}
+.smartEmpty .seAct[hidden]{display:none}
+.smartEmpty .seAct.busy{opacity:.6}
+.smartEmpty .seIc{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.smartEmpty .seIcG{background:#e3f4e7;color:#1f7a3f}.smartEmpty .seIcO{background:#fdf1d9;color:#b8730f}.smartEmpty .seIcB{background:#e6f0ff;color:#2f62c4}
+.smartEmpty .seTx{flex:1;min-width:0}.smartEmpty .seTx b{display:block;font-size:14.5px}.smartEmpty .seTx small{display:block;font-size:12px;color:#6b7d72;margin-top:1px}
+.smartEmpty .seAct>.fa-chevron-right{color:#8aa194;font-size:13px}
+.smartEmpty .seTip{text-align:center;font-size:12.5px;color:#7a8a80;margin-top:2px}
+body.dark-theme .smartEmpty .seCard,body.dark-theme .smartEmpty .seAct{background:#1e2722;box-shadow:none;color:#e9eee9}
+body.dark-theme .smartEmpty .seTitle{color:#e9eee9}body.dark-theme .smartEmpty .seSub,body.dark-theme .smartEmpty .seTx small,body.dark-theme .smartEmpty .seTip{color:#9fb0a5}
+body.dark-theme .smartEmpty .seIcG{background:#1f3a29;color:#6fdc94}body.dark-theme .smartEmpty .seIcO{background:#3a3020;color:#f0c46a}body.dark-theme .smartEmpty .seIcB{background:#1f2c44;color:#8fb2ff}
 body.dark-theme .listEmptyHint{color:#a9b6ad}
 body.dark-theme .listEmptyHint strong,body.dark-theme .listEmptyHint b{color:#e9eee9}
 body.dark-theme .listEmptyIcon{background:#26302a;color:#9fd3ac}
@@ -7300,7 +7321,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.0.0</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.1.0</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
     </div>
     <button type="button" class="familyMenuItem aboutHelpLink" onclick="showAboutHelp(event)">
@@ -8497,7 +8518,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.0.0"
+          Versie: window.__appVersion ? window.__appVersion() : "1.1.0"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -17725,7 +17746,7 @@ body.proPaidMode .onlyFree{display:none!important}
     // Alleen bij je eigen boodschappenlijst, niet in een gedeelde lijst (zoals "BBQ").
     try{if((typeof activeListType!=="undefined"&&activeListType==="shared")||window.__bootSharedPending){box.hidden=true;return;}}catch(e){}
     var items=[];try{items=Array.isArray(boodschappen)?boodschappen:[];}catch(e){}
-    if(items.length>5){box.hidden=true;return;}
+    if(items.length>5||items.length===0){box.hidden=true;return;}
     var all=await load(),have=onList();
     var pick=all.filter(function(p){return !have[norm(p.text)];}).slice(0,4);
     var routine=[];try{if(window.__routineCandidates)routine=await window.__routineCandidates();}catch(e){}
@@ -17767,6 +17788,7 @@ body.proPaidMode .onlyFree{display:none!important}
   }
   var t=null;function later(){clearTimeout(t);t=setTimeout(function(){render();renderOverviewQuick();},120);}
   window.__frequentRefresh=later;
+  window.__frequentLoad=function(){return load();};
   window.__frequentInvalidate=function(){cache=null;cacheAt=0;later();};
   window.__frequentClear=function(){cache=null;cacheAt=0;try{if(saved){delete saved.freq;persist({});}}catch(e){}later();};
   if(typeof showList==="function"){var o=showList;showList=function(){var r=o.apply(this,arguments);later();return r;};}
@@ -19587,6 +19609,66 @@ body.dark-theme .mbConsentLinks button{background:#2c3b31;color:#9fd3ac}body.dar
   /* Gewoon openen (al ingelogd, lijst was leeg): meteen de uitleg tonen, zonder wachttijd. */
   try{var __bc=JSON.parse(localStorage.getItem("boodschappenBootCache")||"null");
     if(localStorage.getItem("boodschappenWasLoggedIn")==="1"&&__bc&&Array.isArray(__bc.items)&&!__bc.items.length&&__bc.type!=="shared"){emptyHint.__ready=true;emptyHint.__boot=true;}}catch(_){}
+
+  /* ---------- Slimmere lege lijst: knopjes om snel te beginnen ---------- */
+  var SE_POP=["Melk","Brood","Eieren","Bananen","Kaas","Tomaten","Boter","Pasta"];
+  function seEsc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function seIcon(t){try{return productIconMarkup(getProductIcon(t));}catch(_){return "";}}
+  function seChips(list){return list.map(function(t){return '<button type="button" class="frequentChip seChip" data-t="'+seEsc(t)+'"><span class="plus">+</span><span class="fIcon">'+seIcon(t)+'</span>'+seEsc(t)+'</button>';}).join("");}
+  function seWhen(ts){try{var d=new Date(Number(ts)||0);if(!ts)return "";var days=Math.round((Date.now()-d.getTime())/864e5);
+    if(days<=0)return "van vandaag";if(days===1)return "van gisteren";if(days<7)return "van "+d.toLocaleDateString("nl-NL",{weekday:"long"});return "van "+d.toLocaleDateString("nl-NL",{day:"numeric",month:"long"});}catch(_){return "";}}
+  function seHistText(it){return typeof it==="string"?it:(it&&it.text)||"";}
+  function smartEmpty(d){
+    d.innerHTML='<div class="seCard">'+
+      '<strong class="seTitle">Je lijst is nog leeg <span aria-hidden="true">🛒</span></strong>'+
+      '<span class="seSub">Tik om snel toe te voegen</span>'+
+      '<div class="seLabel">POPULAIR</div>'+
+      '<div class="frequentChips seChips">'+seChips(SE_POP)+'</div></div>'+
+      '<div class="seActs">'+
+        '<button type="button" class="seAct seRestore" hidden><span class="seIc seIcG"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span><span class="seTx"><b>Vorige lijst terugzetten</b><small></small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'+
+        '<button type="button" class="seAct seDeals"><span class="seIc seIcO"><i class="fa-solid fa-tag" aria-hidden="true"></i></span><span class="seTx"><b>Bekijk de aanbiedingen</b><small>Alle folders van deze week</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'+
+        '<button type="button" class="seAct seRecipes"><span class="seIc seIcB"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span><span class="seTx"><b>Kies een recept</b><small>Ingrediënten in één tik op je lijst</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'+
+      '</div>'+
+      '<span class="seTip">Of typ hierboven wat je nodig hebt, of scan een barcode met <i class="fa-solid fa-barcode" aria-hidden="true"></i>.</span>';
+    seBind(d);
+    d.querySelector(".seDeals").onclick=function(e){e.stopPropagation();try{if(typeof window.openFolder==="function")window.openFolder();}catch(_){}};
+    d.querySelector(".seRecipes").onclick=function(e){e.stopPropagation();try{if(typeof showOverviewView==="function")showOverviewView();}catch(_){}
+      setTimeout(function(){var t=document.querySelector('.ovTile[data-k="rec"]');if(t)t.click();},60);};
+    /* Vaste gebruiker: eigen producten en de vorige lijst */
+    (async function(){
+      var freq=[];try{if(window.__frequentLoad)freq=await window.__frequentLoad();}catch(_){}
+      if(!d.isConnected)return;
+      if(freq&&freq.length>=3){
+        var picks=freq.slice(0,8).map(function(p){return p.text;});
+        d.querySelector(".seTitle").innerHTML='Klaar voor een nieuwe ronde? <span aria-hidden="true">🛒</span>';
+        d.querySelector(".seLabel").textContent="JE KOOPT VAAK";
+        d.querySelector(".seChips").innerHTML=seChips(picks);seBind(d);
+        d.querySelector(".seRecipes").hidden=true;
+      }
+      var hist=[];try{if(typeof readOverviewHistory==="function")hist=await readOverviewHistory();}catch(_){}
+      if(!d.isConnected)return;
+      var last=(hist||[]).filter(function(h){return h&&Array.isArray(h.items)&&h.items.length;})[0];
+      if(last){
+        var names=[],seen={};last.items.forEach(function(it){var t=String(seHistText(it)).trim();var k=t.toLowerCase();if(t&&!seen[k]){seen[k]=1;names.push(t);}});
+        if(names.length){
+          var b=d.querySelector(".seRestore");b.hidden=false;
+          b.querySelector("small").textContent=names.length+(names.length===1?" product ":" producten ")+seWhen(last.savedAt);
+          b.onclick=async function(e){e.stopPropagation();if(b.disabled)return;b.disabled=true;b.classList.add("busy");
+            try{
+              var have={};(Array.isArray(boodschappen)?boodschappen:[]).forEach(function(x){if(x&&x.text)have[String(x.text).toLowerCase()]=1;});
+              var shop=null;try{shop=(window.__shopForNew&&window.__shopForNew())||null;}catch(_){}
+              var now=Date.now();
+              names.forEach(function(t,i){if(have[t.toLowerCase()])return;var o={text:t,completed:false,completedBy:"",completedAt:null,quantity:1,createdAt:now+i,barcode:"",imageUrl:"",brand:""};if(shop)o.shop=shop;boodschappen.push(o);});
+              showList();await saveList();
+            }catch(_){b.disabled=false;b.classList.remove("busy");}
+          };
+        }
+      }
+    })();
+  }
+  function seBind(d){d.querySelectorAll(".seChip").forEach(function(b){b.onclick=async function(e){
+    e.stopPropagation();var inp=document.getElementById("product");if(!inp||typeof addProduct!=="function"||b.disabled)return;
+    b.disabled=true;b.classList.add("added");inp.value=b.getAttribute("data-t");await addProduct();};});}
   function emptyHint(){
     try{
       var list=document.getElementById("list");if(!list)return;
@@ -19605,9 +19687,12 @@ body.dark-theme .mbConsentLinks button{background:#2c3b31;color:#9fd3ac}body.dar
       /* Vlak na het inloggen even wachten: het laden begint net iets later. */
       if(!ok){clearTimeout(emptyHint.__t);emptyHint.__t=setTimeout(function(){emptyHint.__ok=true;emptyHint();emptyHint.__ok=false;},400);return;}
       var d=document.createElement("div");d.className="listEmptyHint";
-      d.innerHTML='<div class="listEmptyIcon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i></div>'+
-        '<strong>Je lijst is leeg</strong>'+
-        '<span>Typ hierboven wat je nodig hebt en tik op <b>Toevoegen</b>, of scan een barcode met <i class="fa-solid fa-barcode" aria-hidden="true"></i>.</span>';
+      var shared=false;try{shared=(typeof activeListType!=="undefined"&&activeListType==="shared");}catch(_){}
+      if(shared){
+        d.innerHTML='<div class="listEmptyIcon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i></div>'+
+          '<strong>Je lijst is leeg</strong>'+
+          '<span>Typ hierboven wat je nodig hebt en tik op <b>Toevoegen</b>, of scan een barcode met <i class="fa-solid fa-barcode" aria-hidden="true"></i>.</span>';
+      }else{d.classList.add("smartEmpty");smartEmpty(d);}
       list.appendChild(d);emptyHint.__ready=true;de.classList.add("list-empty");
     }catch(_){}
   }
@@ -19852,7 +19937,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.0.0";
+  var WEB_VERSION="1.1.0";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
