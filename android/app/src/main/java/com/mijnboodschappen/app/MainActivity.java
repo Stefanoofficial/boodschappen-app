@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private String pendingReminderDay = null;
     private String pendingReminderTime = null;
     private String pendingPantryAlerts = null;
+    private String pendingDealAlert = null;
     private String pendingNotificationJs = null;
     private static final int BACKGROUND_COLOR = Color.rgb(238, 248, 241);
     private boolean pageReady = false;
@@ -403,6 +404,9 @@ public class MainActivity extends Activity {
                     AlertScheduler.setPantryAlerts(this, pendingPantryAlerts);
                     notifyWebStatus("Voorraadmeldingen staan aan.");
                 }
+                if (pendingDealAlert != null) {
+                    AlertScheduler.setDealAlert(this, pendingDealAlert);
+                }
             } else {
                 notifyWebStatus("Meldingen zijn niet toegestaan. Zet meldingen aan bij de Android-instellingen.");
             }
@@ -410,6 +414,7 @@ public class MainActivity extends Activity {
             pendingReminderDay = null;
             pendingReminderTime = null;
             pendingPantryAlerts = null;
+            pendingDealAlert = null;
             return;
         }
 
@@ -559,6 +564,45 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return 0;
             }
+        }
+
+        /** Update 2: tekst delen. Eerst WhatsApp; staat dat niet op de telefoon, dan het gewone deelmenu van Android. */
+        @JavascriptInterface
+        public void shareText(final String text) {
+            runOnUiThread(() -> {
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("text/plain");
+                send.putExtra(Intent.EXTRA_TEXT, text == null ? "" : text);
+                try {
+                    Intent wa = new Intent(send);
+                    wa.setPackage("com.whatsapp");
+                    startActivity(wa);
+                } catch (Exception e) {
+                    try {
+                        startActivity(Intent.createChooser(send, "Delen via"));
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        /** Update 2: wekelijks seintje over vaste producten in de aanbieding. Lege tekst = uitzetten. */
+        @JavascriptInterface
+        public void setDealAlert(final String json) {
+            runOnUiThread(() -> {
+                boolean has = json != null && json.trim().length() > 2;
+                if (has && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    pendingDealAlert = json;
+                    requestPermissions(
+                            new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                            NOTIFICATION_PERMISSION_REQUEST
+                    );
+                    return;
+                }
+                AlertScheduler.setDealAlert(MainActivity.this, has ? json : "");
+            });
         }
 
         /** Opent de Play Store op deze app (om bij te werken). */

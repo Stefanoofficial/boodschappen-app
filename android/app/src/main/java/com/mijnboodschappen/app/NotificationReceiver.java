@@ -17,6 +17,8 @@ public class NotificationReceiver extends BroadcastReceiver {
             "com.mijnboodschappen.app.WEEKLY_SHOPPING_REMINDER";
     public static final String ACTION_PANTRY_ALERT =
             "com.mijnboodschappen.app.PANTRY_ALERT";
+    public static final String ACTION_DEAL_ALERT =
+            "com.mijnboodschappen.app.DEAL_ALERT";
     public static final String EXTRA_ALERT = "alert";
 
     // Extra's waarmee een tik op de melding (of een knop) de app opent.
@@ -26,6 +28,7 @@ public class NotificationReceiver extends BroadcastReceiver {
 
     private static final String CHANNEL_ID = "shopping_reminders";
     static final String PANTRY_CHANNEL_ID = "pantry_alerts";
+    static final String DEAL_CHANNEL_ID = "deal_alerts";
 
     /** Statusbalk-icoon; valt terug op het app-icoon als ic_notification ontbreekt. */
     static int smallIcon(Context context) {
@@ -41,6 +44,10 @@ public class NotificationReceiver extends BroadcastReceiver {
             return;
         }
         String action = intent == null ? null : intent.getAction();
+        if (ACTION_DEAL_ALERT.equals(action)) {
+            showDealAlert(context, intent.getStringExtra(EXTRA_ALERT));
+            return;
+        }
         if (ACTION_PANTRY_ALERT.equals(action)) {
             showPantryAlert(context, intent.getStringExtra(EXTRA_ALERT));
             return;
@@ -150,6 +157,45 @@ public class NotificationReceiver extends BroadcastReceiver {
             }
         }
 
+        NotificationManager manager = (NotificationManager)
+                context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.notify(notificationId, builder.build());
+    }
+
+    /** Update 2: "3 van je vaste producten zijn in de aanbieding". Een tik opent Overzicht bij de kaart. */
+    private void showDealAlert(Context context, String json) {
+        JSONObject alert;
+        try {
+            alert = new JSONObject(json == null ? "{}" : json);
+        } catch (Exception e) {
+            return;
+        }
+        AlertScheduler.prefs(context).edit().remove(AlertScheduler.KEY_DEAL).apply();
+        String title = alert.optString("title", "Je vaste producten zijn in de aanbieding");
+        String text = alert.optString("text", "");
+        int notificationId = 4201;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    DEAL_CHANNEL_ID,
+                    "Aanbiedingen",
+                    NotificationManager.IMPORTANCE_DEFAULT
+            );
+            channel.setDescription("Eén seintje per week als je vaste producten in de aanbieding zijn.");
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager != null) manager.createNotificationChannel(channel);
+        }
+        android.app.Notification.Builder builder;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            builder = new android.app.Notification.Builder(context, DEAL_CHANNEL_ID);
+        } else {
+            builder = new android.app.Notification.Builder(context);
+        }
+        builder.setSmallIcon(smallIcon(context))
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                .setAutoCancel(true)
+                .setContentIntent(openAppIntent(context, "deals", "", notificationId, 42010));
         NotificationManager manager = (NotificationManager)
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager != null) manager.notify(notificationId, builder.build());

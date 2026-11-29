@@ -25,6 +25,8 @@ public final class AlertScheduler {
     static final int PANTRY_BASE = 5000;
     static final int PANTRY_MAX = 40;
     static final int WEEKLY_REQUEST_CODE = 2001;
+    static final int DEAL_REQUEST_CODE = 2101;
+    static final String KEY_DEAL = "deal_alert";
 
     private AlertScheduler() {}
 
@@ -133,10 +135,47 @@ public final class AlertScheduler {
         prefs(context).edit().remove(KEY_WEEKLY_DAY).remove(KEY_WEEKLY_TIME).apply();
     }
 
+    private static PendingIntent dealIntent(Context context, String json) {
+        Intent intent = new Intent(context, NotificationReceiver.class);
+        intent.setAction(NotificationReceiver.ACTION_DEAL_ALERT);
+        if (json != null) intent.putExtra(NotificationReceiver.EXTRA_ALERT, json);
+        return PendingIntent.getBroadcast(
+                context, DEAL_REQUEST_CODE, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+    }
+
+    /** Update 2: één melding over vaste producten in de aanbieding. Lege tekst = uitzetten. */
+    static void setDealAlert(Context context, String json) {
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        PendingIntent old = dealIntent(context, null);
+        if (alarmManager != null) alarmManager.cancel(old);
+        old.cancel();
+        long at = 0L;
+        try {
+            if (json != null && json.trim().length() > 2) at = new JSONObject(json).optLong("at", 0L);
+        } catch (Exception ignored) {
+        }
+        if (at <= System.currentTimeMillis()) {
+            prefs(context).edit().remove(KEY_DEAL).apply();
+            return;
+        }
+        if (alarmManager != null) {
+            PendingIntent pi = dealIntent(context, json);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+            } else {
+                alarmManager.set(AlarmManager.RTC_WAKEUP, at, pi);
+            }
+        }
+        prefs(context).edit().putString(KEY_DEAL, json).apply();
+    }
+
     /** Na het opnieuw opstarten van de telefoon of een update van de app: alles opnieuw inplannen. */
     static void rescheduleAll(Context context) {
         SharedPreferences prefs = prefs(context);
         setPantryAlerts(context, prefs.getString(KEY_ALERTS, "[]"));
+        setDealAlert(context, prefs.getString(KEY_DEAL, ""));
         String day = prefs.getString(KEY_WEEKLY_DAY, null);
         String time = prefs.getString(KEY_WEEKLY_TIME, null);
         if (day != null && time != null) {
