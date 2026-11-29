@@ -22001,12 +22001,16 @@ body.dark-theme .appCalIcon{background:#2d3a30!important;color:#cfe8d5!important
 <style id="mbUpdate2Style">
 /* ===== Update 2: uitnodigen via WhatsApp ===== */
 .mbWaBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px 14px;background:#25d366;color:#fff;font:inherit;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,211,102,.32);cursor:pointer}
-.mbWaBtn i{font-size:19px}
+.mbWaBtn .mbWaLogo{width:20px;height:22px;flex:none}
+.familyMenuItem.mbTipRow>i.mbTipIc .mbWaLogo{width:20px;height:22px}
 .mbWaBtn:active{transform:scale(.98)}
-.familyMenuItem.mbTipRow{border:2px solid #25d366;background:linear-gradient(90deg,#e9f9ef,#fff)}
-.familyMenuItem.mbTipRow .mbTipIc{color:#1faa55;width:24px;display:inline-flex;justify-content:center;flex:none}
+
+.familyMenuItem.mbTipRow{text-align:left}
+.familyMenuItem.mbTipRow>span{text-align:left;flex:1}
+.familyMenuItem.mbTipRow>i.mbTipIc{display:inline-flex!important;align-items:center;justify-content:center}
+
 .familyMenuItem.mbTipRow small{display:block;font-weight:500;font-size:12px;color:#5d7466}
-body.dark-theme .familyMenuItem.mbTipRow{background:linear-gradient(90deg,#173a26,#202923)}
+
 body.dark-theme .familyMenuItem.mbTipRow small{color:#9fb0a5}
 /* ===== Update 2: vaste producten in de aanbieding ===== */
 .mbFdSet select{color:#1f3d29}
@@ -22060,10 +22064,10 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     try{window.open(url,"_blank");}catch(e){location.href=url;}
   }
   window.__mbShareWhatsApp=share;
-  function familyText(code){return "Hoi! 👋 Doe je mee met onze boodschappenlijst in Mijn Boodschappen? 🛒\n\n1️⃣ Download de app: "+PLAY+"\n2️⃣ Kies \"Meedoen met een familiecode\" (of Meer → Mijn familie → Meedoen met een code)\n3️⃣ Vul in: "+code+"\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
-  function listText(code){return "Hoi! 👋 Doe je mee met onze gedeelde boodschappenlijst in Mijn Boodschappen? 🛒\n\n1️⃣ Download de app: "+PLAY+"\n2️⃣ Ga naar Meer → Gedeelde lijsten → Meedoen met een code\n3️⃣ Vul in: "+code+"\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
-  var TIP="Ken je Mijn Boodschappen al? Alle folders en aanbiedingen van je supermarkten op één lijst, en samen delen met je gezin 🛒💚 Gratis: "+PLAY;
-  function waBtn(label){var b=document.createElement("button");b.type="button";b.className="mbWaBtn";b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg><span>'+esc(label)+'</span>';return b;}
+  function familyText(code){return "Hoi! 👋 Doe je mee met onze boodschappenlijst in *Mijn Boodschappen*? 🛒\n\n1️⃣ Download de app 👇\n"+PLAY+"\n\n2️⃣ Open de app en kies *Meedoen met een familiecode*\n\n3️⃣ Vul deze code in: *"+code+"*\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
+  function listText(code){return "Hoi! 👋 Doe je mee met onze gedeelde boodschappenlijst in *Mijn Boodschappen*? 🛒\n\n1️⃣ Download de app 👇\n"+PLAY+"\n\n2️⃣ Ga naar *Meer → Gedeelde lijsten → Meedoen met een code*\n\n3️⃣ Vul deze code in: *"+code+"*\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
+  var TIP="Ken je *Mijn Boodschappen* al? 🛒💚\n\nAlle folders en aanbiedingen van je supermarkten op één lijst, en samen delen met je gezin.\n\nGratis downloaden 👇\n"+PLAY;
+  function waBtn(label){var b=document.createElement("button");b.type="button";b.className="mbWaBtn";b.innerHTML='<svg class="mbWaLogo" viewBox="0 0 448 512" aria-hidden="true" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>'+esc(label)+'</span>';return b;}
   // In het venster met de familiecode of de deelcode een groene knop zetten.
   function enhanceDialogs(){
     document.querySelectorAll(".familyDialogCode").forEach(function(box){
@@ -22081,7 +22085,7 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     var main=document.getElementById("familyMenuMain");if(!main||main.querySelector(".mbTipRow"))return;
     var anchor=main.querySelector('[onclick^="openSharedListsSubmenu"]');if(!anchor)return;
     var b=document.createElement("button");b.type="button";b.className="familyMenuItem familyMenuPrimary mbTipRow";
-    b.innerHTML='<span class="mbTipIc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></span><span>Tip de app aan een vriend<small>Stuur de link via WhatsApp</small></span><i class="fa-solid fa-chevron-right familyMenuArrow"></i>';
+    b.innerHTML='<i class="fa-solid mbTipIc"><svg class="mbWaLogo" viewBox="0 0 448 512" aria-hidden="true" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></i><span>Tip de app aan een vriend<small>Stuur de link via WhatsApp</small></span><i class="fa-solid fa-chevron-right familyMenuArrow"></i>';
     b.addEventListener("click",function(e){e.stopPropagation();share(TIP);});
     anchor.parentNode.insertBefore(b,anchor.nextSibling);
   }
