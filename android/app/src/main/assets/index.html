@@ -7321,7 +7321,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.1.0</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.2.0</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
     </div>
     <button type="button" class="familyMenuItem aboutHelpLink" onclick="showAboutHelp(event)">
@@ -7365,7 +7365,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
       <h4>Welke gegevens verwerken we?</h4>
       <ul>
         <li><strong>Accountgegevens:</strong> naam, e-mailadres en een technisch account-ID. Log je in met Google, dan krijgen we van Google alleen je naam, e-mailadres en een account-ID. Je Google-wachtwoord zien we nooit. Stel je een profielfoto in, dan wordt een verkleinde versie daarvan bij je account bewaard. Je kunt die foto altijd weer verwijderen.</li>
-        <li><strong>Boodschappen en lijsten:</strong> producten, aantallen, status, opgeslagen lijsten en gedeelde lijsten die je zelf aanmaakt. Ook je eerdere boodschappenrondes (geschiedenis) worden bewaard; de persoonlijke assistent gebruikt die om tips op je telefoon te berekenen. Zet je een aanbieding op je lijst, dan worden de prijs, de actie en de einddatum bij dat product bewaard.</li>
+        <li><strong>Boodschappen en lijsten:</strong> producten, aantallen, status, opgeslagen lijsten en gedeelde lijsten die je zelf aanmaakt. Ook je eerdere boodschappenrondes (geschiedenis) worden bewaard; de persoonlijke assistent gebruikt die om tips op je telefoon te berekenen. Zet je een aanbieding op je lijst, dan worden de prijs, de actie en de einddatum bij dat product bewaard. Ook de producten die je als vast product (★) markeert, worden bij je account bewaard.</li>
         <li><strong>Familiegegevens:</strong> familiecodes, deelcodes en namen die je binnen een gedeelde lijst gebruikt. Binnen een familie wordt ook opgeslagen wie Pro heeft.</li>
         <li><strong>Planning, voorraad en budget:</strong> je persoonlijke boodschappenlijst, je weekplanning, je voorraad (met hoe lang producten bij jou meestal houdbaar zijn), je budget en uitgaven (met de winkel waar je ze deed), je gekozen winkels en het aantal porties dat je bij recepten kiest. Deze gegevens worden aan je account gekoppeld, zodat ze op al je apparaten beschikbaar zijn. Alleen jij kunt ze bekijken, behalve een voorraad die je met je familie deelt.</li>
         <li><strong>Gegevens op je apparaat:</strong> instellingen zoals weergave (licht, donker of automatisch), scherm aan laten, trillen, scanner en meldingen worden alleen op je eigen apparaat bewaard. Zet je voorraadmeldingen aan, dan plant de Android-app die op je telefoon zelf in, met de namen van de producten in de melding; daarvoor wordt niets naar een server gestuurd. Ook een kopie van je laatste boodschappenlijst, de voorstellen bij “Snel opnieuw toevoegen” en het aantal eerdere lijsten worden op je apparaat bewaard, zodat de app direct opent. Bij uitloggen wordt dit gewist.</li>
@@ -7484,6 +7484,12 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
       <p>Tik op een gedeelde lijst en kies <strong>Lijst openen</strong>. Met <strong>‹ Boodschappenlijst</strong> ga je terug naar je eigen lijst. Bij <strong>Personen</strong> zie je wie meedoet. Alleen de maker kan de lijst verwijderen via <strong>⋮ → Gedeelde lijst verwijderen</strong>; wie meedoet, kiest daar <strong>Gedeelde lijst verlaten</strong>.</p>
     </div>
 
+    <div class="helpSection">
+      <div class="helpQuestion"><i class="fa-solid fa-users"></i><span>Iemand uitnodigen via WhatsApp</span></div>
+      <p>Bij de <strong>Familiecode</strong> en de <strong>Deelcode</strong> van een gedeelde lijst staat de groene knop <strong>Uitnodigen via WhatsApp</strong>. WhatsApp opent dan met een kant-en-klaar bericht: de link naar de app, waar de ander moet tikken en jouw code. Je kiest zelf naar wie het gaat en tikt op verzenden.</p>
+      <p>Ken je iemand die de app ook handig vindt? Tik in <strong>Meer</strong> op <strong>Tip de app aan een vriend</strong>. Staat WhatsApp niet op je telefoon, dan opent het gewone deelmenu.</p>
+    </div>
+
     <div class="helpGroup">Mijn Boodschappen Pro</div>
     <div class="helpSection">
       <div class="helpQuestion"><i class="fa-solid fa-calendar-days"></i><span>Weekplanner en recepten <b class="aboutProBadge">PRO</b></span></div>
@@ -7523,6 +7529,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
       <p>Met Pro kun je daar ook <strong>voorraadmeldingen</strong> aanzetten:</p>
       <p><strong>Bijna over de datum</strong>: de dag voordat een product over de datum gaat, krijg je een seintje. Was de datum geschat, dan vraagt de app of je het even wilt checken: tik op <strong>Op</strong> of <strong>Nog goed</strong>.</p>
       <p><strong>Bijna op</strong>: heb je minder dan je minimum, dan zet je het met <strong>Op mijn lijst</strong> meteen op je boodschappenlijst.</p>
+      <p><strong>Aanbiedingen van vaste producten</strong>: eens per week, op de dag en tijd die jij kiest, krijg je een seintje als producten die je vaak koopt in de aanbieding zijn bij jouw winkels. Je krijgt dit seintje alleen als er echt iets in de aanbieding is. Wil je zelf een product toevoegen? Houd het op je lijst ingedrukt en kies <strong>Maak vast product</strong>; er staat dan een klein ★ achter de naam. In <strong>Overzicht</strong> zie je ze bovenaan bij <strong>Jouw vaste producten in de aanbieding</strong>, met <strong>Op lijst</strong> of <strong>Alles op mijn lijst zetten</strong>.</p>
       <p id="helpReminderPlatform">Meldingen worden op je telefoon zelf ingepland, ook als je je telefoon opnieuw opstart.</p>
     </div>
     <div class="helpSection">
@@ -8518,7 +8525,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.1.0"
+          Versie: window.__appVersion ? window.__appVersion() : "1.2.0"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -18983,6 +18990,7 @@ body.dark-theme .dealFolderBtn{background:#202923;border-color:#38453b;color:#9f
   }
   // Voor "Vergelijk winkels": de aanbiedingen van deze week, los van wat de Folder nu toont.
   window.__mbFolderNow=function(slug){var w=state.week;state.week="now";try{return load(slug);}finally{state.week=w;}};
+  window.__mbFolderNext=function(slug){var w=state.week;state.week="next";try{return load(slug);}finally{state.week=w;}};
   // Voorverwarmen: na het opstarten, als de telefoon niets te doen heeft, de folder van je eerste winkel alvast ophalen
   // en de eerste foto's klaarzetten. Dan opent de Folder de eerste keer net zo snel als daarna.
   window.__mbFolderPrewarm=async function(){
@@ -19937,7 +19945,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.1.0";
+  var WEB_VERSION="1.2.0";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
@@ -20393,9 +20401,12 @@ body.dark-theme .dealShopChip.active{background:#4f8a62;color:#fff}
   function openItemMenu(idx){
     var keys=tabKeys(),it=items()[idx];if(!it)return;
     if(it.completed)return;
-    if(keys.length<2){if(window.__mbPickAisle)window.__mbPickAisle(idx);return;}
-    var cur=shopOf(it,keys),others=keys.filter(function(k){return k!==cur;});
+    var multi=keys.length>=2;
+    var cur=multi?shopOf(it,keys):"",others=multi?keys.filter(function(k){return k!==cur;}):[];
+    var fav=!!(window.__mbIsStar&&window.__mbIsStar(it.text));
+    if(!multi&&!window.__mbToggleStar){if(window.__mbPickAisle)window.__mbPickAisle(idx);return;}
     var ov=familyDialogBase("fa-hand-pointer",esc(String(it.text)),'<div class="familyDialogText">Wat wil je doen?</div>',
+      (window.__mbToggleStar?'<button type="button" class="familyDialogBtn shopAlt mbFavOpt'+(fav?' on':'')+'" data-f="1">'+(fav?'<span class="mbFavIc">☆</span><span>Geen vast product meer</span>':'<span class="mbFavIc">★</span><span>Maak vast product<small>Seintje als het in de aanbieding is</small></span>')+'</button>':'')+
       others.map(function(k){return '<button type="button" class="familyDialogBtn shopAlt" data-k="'+esc(k)+'"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> Naar '+esc(nameOf(k))+'</button>';}).join("")+
       '<button type="button" class="familyDialogBtn shopAlt" data-a="1"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Andere afdeling</button>'+
       '<button type="button" class="familyDialogBtn familyDialogCancel">Annuleren</button>');
@@ -20403,6 +20414,7 @@ body.dark-theme .dealShopChip.active{background:#4f8a62;color:#fff}
     var close=function(f){closeFamilyDialog(ov,f);};
     ov.querySelectorAll("[data-k]").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var t=b.dataset.k;close(function(){var i=items().indexOf(it);if(i>=0)moveItems([i],t);});});});
     ov.querySelector("[data-a]").addEventListener("click",function(e){e.stopPropagation();close(function(){var i=items().indexOf(it);if(i>=0&&window.__mbPickAisle)window.__mbPickAisle(i);});});
+    var fb=ov.querySelector("[data-f]");if(fb)fb.addEventListener("click",function(e){e.stopPropagation();close(function(){if(window.__mbToggleStar)window.__mbToggleStar(it.text);});});
     ov.querySelector(".familyDialogCancel").addEventListener("click",function(e){e.stopPropagation();close();});
     ov.addEventListener("click",function(e){if(e.target===ov)close();});
   }
@@ -21986,6 +21998,265 @@ body.dark-theme .appCalIcon{background:#2d3a30!important;color:#cfe8d5!important
   new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("familyDialogOverlay"))scan(n);});});}).observe(document.body,{childList:true});
 })();
 </script>
+<style id="mbUpdate2Style">
+/* ===== Update 2: uitnodigen via WhatsApp ===== */
+.mbWaBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px 14px;background:#25d366;color:#fff;font:inherit;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(37,211,102,.32);cursor:pointer}
+.mbWaBtn i{font-size:19px}
+.mbWaBtn:active{transform:scale(.98)}
+.familyMenuItem.mbTipRow{border:2px solid #25d366;background:linear-gradient(90deg,#e9f9ef,#fff)}
+.familyMenuItem.mbTipRow .mbTipIc{color:#1faa55;width:24px;display:inline-flex;justify-content:center;flex:none}
+.familyMenuItem.mbTipRow small{display:block;font-weight:500;font-size:12px;color:#5d7466}
+body.dark-theme .familyMenuItem.mbTipRow{background:linear-gradient(90deg,#173a26,#202923)}
+body.dark-theme .familyMenuItem.mbTipRow small{color:#9fb0a5}
+/* ===== Update 2: vaste producten in de aanbieding ===== */
+.mbFdSet select{color:#1f3d29}
+#list .item .mbFavStar{display:inline;color:#f2b705;font-size:.82em;margin-left:5px;vertical-align:1px}
+body.dark-theme #list .item .mbFavStar{color:#f2c94c}
+.familyDialogBtn.mbFavOpt{background:#fff6df!important;color:#5a4300!important;text-align:left;display:flex!important;align-items:center;gap:10px}
+.familyDialogBtn.mbFavOpt small{display:block;font-weight:500;font-size:12px;color:#7a5a00}
+.familyDialogBtn.mbFavOpt .mbFavIc{color:#e0a800;font-size:18px}
+.familyDialogBtn.mbFavOpt.on{background:#f1f4f2!important;color:#3f5b45!important}
+body.dark-theme .familyDialogBtn.mbFavOpt{background:#3a3019!important;color:#f0d68a!important}body.dark-theme .familyDialogBtn.mbFavOpt small{color:#d9c07a}
+#mbFavDealsCard{border:2px solid #f2b705}
+#mbFavDealsCard .overview-new-title i{color:#d99a00}
+.mbFdRow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #eef2ee}
+.mbFdRow:last-of-type{border-bottom:0}
+.mbFdImg{width:42px;height:42px;border-radius:12px;background:#f3f6f3;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.mbFdImg img{width:100%;height:100%;object-fit:contain}
+.mbFdTx{flex:1;min-width:0}.mbFdTx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbFdTx small{display:flex;align-items:center;gap:6px;font-size:12px;color:#6b7d72;margin-top:2px;flex-wrap:wrap}
+.mbFdTag{background:#e8572a;color:#fff;font-weight:800;font-size:11px;border-radius:7px;padding:1px 6px}
+.mbFdAdd{flex:none;border:0;border-radius:12px;padding:8px 11px;background:#e3f4e7;color:#1f7a3f;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.mbFdAdd.done{background:#1f9d55;color:#fff}
+.mbFdAll{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px;background:#1f9d55;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.mbFdAll[disabled]{opacity:.6}
+.mbFdNote{font-size:11.5px;color:#7a8a80;margin-top:8px}
+body.dark-theme .mbFdRow{border-color:#2c3830}body.dark-theme .mbFdImg{background:#26302a}body.dark-theme .mbFdTx small,body.dark-theme .mbFdNote{color:#9fb0a5}
+body.dark-theme .mbFdAdd{background:#1f3a29;color:#6fdc94}
+.mbFdSet select{font:inherit;font-size:15px;border:1px solid #d6e2d9;border-radius:12px;padding:9px 10px;background:#fff;color:inherit;min-width:140px}
+body.dark-theme .mbFdSet select{background:#1b231e;border-color:#34443a}
+.mbFdSet .mbFdShops{font-size:13px;color:#5d7466;text-align:right}
+.mbFdHint{background:#fff6df;border:1px solid #f3dfa5;border-radius:14px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:8px 0 4px}
+body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
+</style>
+<script id="mbUpdate2">
+/* Update 2 (versie 1.2.0)
+   1. Uitnodigen via WhatsApp: familiecode, deelcode van een gedeelde lijst en "Tip de app aan een vriend".
+   2. Vaste producten in de aanbieding: sterretje bij producten, kaart in Overzicht en één melding per week. */
+(function(){
+  var PLAY="https://play.google.com/store/apps/details?id=com.mijnboodschappen.app";
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+  function money(n){return "€ "+Number(n).toLocaleString("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function toast(m){try{if(window.__pantryApi&&window.__pantryApi.toast)window.__pantryApi.toast(m);}catch(e){}}
+  var A=function(){try{return (typeof AndroidApp!=="undefined")?AndroidApp:null;}catch(e){return null;}};
+
+  /* ---------------- 1. Delen via WhatsApp ---------------- */
+  function share(text){
+    var a=A();
+    if(a&&typeof a.shareText==="function"){try{a.shareText(text);return;}catch(e){}}
+    var url="https://wa.me/?text="+encodeURIComponent(text);
+    try{if(navigator.share){navigator.share({text:text}).catch(function(){});return;}}catch(e){}
+    try{window.open(url,"_blank");}catch(e){location.href=url;}
+  }
+  window.__mbShareWhatsApp=share;
+  function familyText(code){return "Hoi! 👋 Doe je mee met onze boodschappenlijst in Mijn Boodschappen? 🛒\n\n1️⃣ Download de app: "+PLAY+"\n2️⃣ Kies \"Meedoen met een familiecode\" (of Meer → Mijn familie → Meedoen met een code)\n3️⃣ Vul in: "+code+"\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
+  function listText(code){return "Hoi! 👋 Doe je mee met onze gedeelde boodschappenlijst in Mijn Boodschappen? 🛒\n\n1️⃣ Download de app: "+PLAY+"\n2️⃣ Ga naar Meer → Gedeelde lijsten → Meedoen met een code\n3️⃣ Vul in: "+code+"\n\nDan zien we allebei meteen wat er nog nodig is 💚";}
+  var TIP="Ken je Mijn Boodschappen al? Alle folders en aanbiedingen van je supermarkten op één lijst, en samen delen met je gezin 🛒💚 Gratis: "+PLAY;
+  function waBtn(label){var b=document.createElement("button");b.type="button";b.className="mbWaBtn";b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg><span>'+esc(label)+'</span>';return b;}
+  // In het venster met de familiecode of de deelcode een groene knop zetten.
+  function enhanceDialogs(){
+    document.querySelectorAll(".familyDialogCode").forEach(function(box){
+      var root=box.parentNode;if(!root||root.querySelector(".mbWaBtn"))return;
+      var code=String(box.textContent||"").trim();if(!/^[A-Z0-9-]{4,20}$/i.test(code))return;
+      var isList=!!root.querySelector("#copyCurrentSharedCode");
+      var b=waBtn("Uitnodigen via WhatsApp");
+      b.addEventListener("click",function(e){e.stopPropagation();share(isList?listText(code):familyText(code));});
+      box.parentNode.insertBefore(b,box.nextSibling);
+    });
+  }
+  try{new MutationObserver(function(){enhanceDialogs();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+  // In Meer: onder "Gedeelde lijsten" een rij om de app aan te raden.
+  function addTipRow(){
+    var main=document.getElementById("familyMenuMain");if(!main||main.querySelector(".mbTipRow"))return;
+    var anchor=main.querySelector('[onclick^="openSharedListsSubmenu"]');if(!anchor)return;
+    var b=document.createElement("button");b.type="button";b.className="familyMenuItem familyMenuPrimary mbTipRow";
+    b.innerHTML='<span class="mbTipIc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.6.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></span><span>Tip de app aan een vriend<small>Stuur de link via WhatsApp</small></span><i class="fa-solid fa-chevron-right familyMenuArrow"></i>';
+    b.addEventListener("click",function(e){e.stopPropagation();share(TIP);});
+    anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addTipRow);else addTipRow();
+  setTimeout(addTipRow,1500);
+
+  /* ---------------- 2. Vaste producten in de aanbieding ---------------- */
+  var STAR_KEY="mbFavStars",SET_KEY="mbFavDealSet";
+  var DAYS={1:"Zondag",2:"Maandag",3:"Dinsdag",4:"Woensdag",5:"Donderdag",6:"Vrijdag",7:"Zaterdag"};
+  function getSet(){var s={};try{s=JSON.parse(localStorage.getItem(SET_KEY)||"{}")||{};}catch(e){}
+    return {on:s.on!==false,day:String(s.day||"2"),time:String(s.time||"09:00"),small:!!s.small};}
+  function putSet(s){try{localStorage.setItem(SET_KEY,JSON.stringify(s));}catch(e){}}
+  // Sterretjes: op de telefoon en (als je bent ingelogd) in je account.
+  var stars={};try{stars=JSON.parse(localStorage.getItem(STAR_KEY)||"{}")||{};}catch(e){}
+  function uid(){try{return (typeof auth!=="undefined"&&auth&&auth.currentUser)?auth.currentUser.uid:"";}catch(e){return "";}}
+  function saveStars(){
+    try{localStorage.setItem(STAR_KEY,JSON.stringify(stars));}catch(e){}
+    var u=uid();if(u){try{database.ref("users/"+u+"/favStars").set(Object.keys(stars).length?stars:null);}catch(e){}}
+  }
+  var starsLoadedFor="";
+  function loadStars(){
+    var u=uid();if(!u||starsLoadedFor===u)return;starsLoadedFor=u;
+    try{database.ref("users/"+u+"/favStars").once("value").then(function(s){var v=s.val();if(v&&typeof v==="object"){Object.keys(v).forEach(function(k){if(typeof v[k]==="string")stars[k]=v[k];});try{localStorage.setItem(STAR_KEY,JSON.stringify(stars));}catch(e){}paintStars();later(true);}}).catch(function(){});}catch(e){}
+  }
+  function isStar(t){return !!stars[norm(t)];}
+  function toggleStar(t){
+    var k=norm(t);if(!k)return;
+    if(stars[k]){delete stars[k];toast("⭐ "+esc(t)+" is geen vast product meer.");}
+    else{stars[k]=String(t).trim().slice(0,80);toast("⭐ "+esc(t)+" is een vast product. Je krijgt een seintje als het in de aanbieding is.");}
+    saveStars();paintStars();later(true);
+  }
+  function items(){try{return Array.isArray(boodschappen)?boodschappen:[];}catch(e){return [];}}
+  // Sterretje achter de productnaam op je lijst.
+  window.__mbIsStar=isStar;window.__mbToggleStar=toggleStar;
+  function paintStars(){
+    var L=items();
+    document.querySelectorAll("#list .item").forEach(function(div){
+      var it=L[+div.dataset.index],name=div.querySelector(".productName"),b=div.querySelector(".mbFavStar");
+      var on=!!(it&&name&&isStar(it.text));
+      if(!on){if(b)b.remove();return;}
+      if(!b){b=document.createElement("span");b.className="mbFavStar";b.textContent="★";b.setAttribute("aria-label","Vast product");name.appendChild(b);}
+    });
+  }
+  function watchList(){var l=document.getElementById("list");if(!l){setTimeout(watchList,800);return;}
+    var t=null;try{new MutationObserver(function(ms){if(ms.every(function(m){return m.target.classList&&m.target.classList.contains("mbFavStar");}))return;clearTimeout(t);t=setTimeout(paintStars,60);}).observe(l,{childList:true,subtree:true});}catch(e){}paintStars();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watchList);else watchList();
+
+  // Vaste producten = sterretjes + wat je vaak koopt (minstens 2 keer in je geschiedenis).
+  async function favorites(){
+    var out={};Object.keys(stars).forEach(function(k){out[k]={text:stars[k],star:true};});
+    try{var f=window.__frequentLoad?await window.__frequentLoad():[];(f||[]).forEach(function(p){if(!p||!p.text||(p.n||0)<2)return;var k=norm(p.text);if(!out[k]&&Object.keys(out).length<40)out[k]={text:p.text,star:false};});}catch(e){}
+    return Object.keys(out).map(function(k){return out[k];});
+  }
+  function slugs(){return window.__budgetRetailerSlugs||{};}
+  function shops(){var f=[];try{f=(window.__favShops?window.__favShops():[]).filter(function(k){return slugs()[k];});}catch(e){}
+    if(!f.length){var v=(document.getElementById("budgetSupermarket")||{}).value;if(v&&slugs()[v])f=[v];}return f.slice(0,3);}
+  function nameOf(k){try{if(window.__shopName)return window.__shopName(k);}catch(e){}return k;}
+  function pctOf(p){var o=Number(p.original_price),n=Number(p.price);return o>n&&n>0?Math.round((1-n/o)*100):0;}
+  function promoOf(p){return String(p.promotion||(p.promotional_keywords||[])[0]||"").trim();}
+  function bigDeal(p){return pctOf(p)>=20||/1\s*\+\s*1|gratis|halve prijs|2e\s*halve|50\s*%/i.test(promoOf(p));}
+  function tagOf(p){var q=pctOf(p),pr=promoOf(p);return q>0?"-"+q+"%":(pr||"actie");}
+  function untilTxt(p){var u=String(p.valid_until||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(u))return "";var d=new Date(u+"T12:00:00");return "t/m "+["zo","ma","di","wo","do","vr","za"][d.getDay()];}
+  // Zoek per vast product de beste aanbieding bij jouw winkels (deze week of volgende week).
+  async function match(week){
+    if(!window.__mbStrictDeals)return [];
+    var set=getSet(),ks=shops(),fav=await favorites();if(!ks.length||!fav.length)return [];
+    var rows={};await Promise.all(ks.map(async function(k){try{var fn=week==="next"?window.__mbFolderNext:window.__mbFolderNow;rows[k]=fn?(await fn(slugs()[k]))||[]:[];}catch(e){rows[k]=[];}}));
+    var res=[];
+    fav.forEach(function(v){
+      var per=[];ks.forEach(function(k){var m=(window.__mbStrictDeals(rows[k],v.text)||[])[0];if(m&&(set.small||bigDeal(m)))per.push({k:k,p:m});});
+      if(!per.length)return;per.sort(function(a,b){return pctOf(b.p)-pctOf(a.p)||Number(a.p.price)-Number(b.p.price);});
+      res.push({v:v,k:per[0].k,p:per[0].p});
+    });
+    res.sort(function(a,b){return (b.v.star?1:0)-(a.v.star?1:0)||pctOf(b.p)-pctOf(a.p);});
+    return res.slice(0,8);
+  }
+  function saving(list){var s=0;list.forEach(function(r){var o=Number(r.p.original_price),n=Number(r.p.price);if(o>n)s+=o-n;});return Math.round(s*100)/100;}
+  function onList(r){var k=norm(r.v.text);return items().some(function(x){return x&&!x.completed&&norm(x.text)===k&&x.deal;});}
+  async function addOne(r){
+    if(!window.__addDealToList)return false;var on=false;try{on=!!(window.__shopsOn&&window.__shopsOn());}catch(e){}
+    var p=r.p;return window.__addDealToList({name:r.v.text,term:r.v.text,price:Number(p.price),was:Number(p.original_price)||0,promo:promoOf(p),until:p.valid_until||"",store:nameOf(r.k),img:p.image_url||"",cat:p.unified_category||"",shop:on?r.k:""});
+  }
+  // Kaart bovenaan in Overzicht.
+  var current=[];
+  function card(){
+    var area=document.getElementById("overviewScrollArea");if(!area)return null;
+    var c=document.getElementById("mbFavDealsCard");
+    if(!c){c=document.createElement("div");c.id="mbFavDealsCard";c.className="overview-new-card";c.hidden=true;area.insertBefore(c,area.firstChild);}
+    return c;
+  }
+  function render(){
+    var c=card();if(!c)return;
+    if(!current.length){c.hidden=true;return;}
+    var h='<div class="overview-new-title"><i class="fa-solid fa-tag"></i><span>Jouw vaste producten in de aanbieding</span></div>';
+    current.forEach(function(r,i){
+      var p=r.p,img=typeof p.image_url==="string"&&/^https:\/\//.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="" loading="lazy" onerror="this.remove()">':'<i class="fa-solid fa-tag" style="color:#e8572a"></i>';
+      var done=onList(r);
+      h+='<div class="mbFdRow"><div class="mbFdImg">'+img+'</div><div class="mbFdTx"><b>'+(r.v.star?'⭐ ':'')+esc(r.v.text)+'</b><small><span class="mbFdTag">'+esc(tagOf(p))+'</span>'+esc(money(p.price)+" bij "+nameOf(r.k)+(untilTxt(p)?" · "+untilTxt(p):""))+'</small></div>'+
+        '<button type="button" class="mbFdAdd'+(done?' done':'')+'" data-i="'+i+'"'+(done?' disabled':'')+'>'+(done?'✓ Op lijst':'+ Op lijst')+'</button></div>';
+    });
+    var all=current.every(onList),sv=saving(current);
+    h+='<button type="button" class="mbFdAll"'+(all?' disabled':'')+'>'+(all?'✓ Alles staat op je lijst':'Alles op mijn lijst zetten')+'</button>';
+    h+='<div class="mbFdNote">'+(sv>=0.5?'Samen ± '+esc(money(sv))+' voordeel. ':'')+'Houd een product op je lijst ingedrukt en kies ★ Maak vast product. De prijs in de winkel is leidend.</div>';
+    c.innerHTML=h;c.hidden=false;
+    c.querySelectorAll(".mbFdAdd").forEach(function(b){b.onclick=async function(e){e.stopPropagation();b.disabled=true;var ok=await addOne(current[+b.dataset.i]);if(!ok)b.disabled=false;render();};});
+    var allB=c.querySelector(".mbFdAll");allB.onclick=async function(e){e.stopPropagation();allB.disabled=true;for(var i=0;i<current.length;i++){if(!onList(current[i]))await addOne(current[i]);}render();};
+  }
+  window.__mbFavDealsOpen=function(){try{if(typeof showOverviewView==="function")showOverviewView();}catch(e){}refresh(true).then(function(){var c=document.getElementById("mbFavDealsCard");if(c&&!c.hidden)c.scrollIntoView({behavior:"smooth",block:"start"});});};
+
+  // De melding: één keer per week op de gekozen dag en tijd, alleen als er minstens één vast product in de aanbieding is.
+  function nextAt(set){
+    var d=new Date(),parts=set.time.split(":"),want=(+set.day)-1; // JS: 0 = zondag
+    var t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+parts[0],+parts[1],0,0);
+    var add=(want-t.getDay()+7)%7;t.setDate(t.getDate()+add);if(t.getTime()<=Date.now()+60000)t.setDate(t.getDate()+7);return t;
+  }
+  function alertText(list){
+    var first=list.slice(0,2).map(function(r){return r.v.text+" "+tagOf(r.p)+" bij "+nameOf(r.k);});
+    var rest=list.length-first.length,sv=saving(list);
+    return first.join(", ")+(rest>0?" en nog "+rest+(rest===1?" product":" producten"):"")+"."+(sv>=0.5?" Bespaar ± "+money(sv)+".":"");
+  }
+  async function scheduleAlert(){
+    var a=A();if(!a||typeof a.setDealAlert!=="function")return;
+    var set=getSet();if(!set.on){try{a.setDealAlert("");}catch(e){}return;}
+    var at=nextAt(set);
+    // Begint de folder van volgende week vóór de melding? Dan die gebruiken.
+    var list=await match("now"),week="now";
+    try{var nx=await match("next");var from=nx.length?nx.map(function(r){return r.p.valid_from||"";}).filter(Boolean).sort()[0]:"";
+      var atIso=at.getFullYear()+"-"+String(at.getMonth()+1).padStart(2,"0")+"-"+String(at.getDate()).padStart(2,"0");
+      if(from&&from<=atIso){list=nx;week="next";}}catch(e){}
+    if(!list.length){try{a.setDealAlert("");}catch(e){}return;}
+    var n=list.length;
+    var payload={at:at.getTime(),title:n+(n===1?" van je vaste producten is":" van je vaste producten zijn")+" in de aanbieding 🏷️",text:alertText(list),week:week};
+    try{a.setDealAlert(JSON.stringify(payload));}catch(e){}
+  }
+  var busy=false,lastRun=0,tmr=null;
+  async function refresh(force){
+    if(busy)return;if(!force&&Date.now()-lastRun<10*60000)return;busy=true;lastRun=Date.now();
+    try{loadStars();current=await match("now");render();await scheduleAlert();}catch(e){}finally{busy=false;}
+  }
+  function later(force){clearTimeout(tmr);tmr=setTimeout(function(){refresh(force);},force?400:2500);}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)later(false);});
+  setTimeout(function(){later(true);},6000);
+  var ov=document.getElementById("overviewView");
+  if(ov){try{new MutationObserver(function(){if(document.querySelector(".app.overview-active"))render();}).observe(document.querySelector(".app")||document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}}
+  // Tik op de melding: open Overzicht bij de kaart.
+  var prevN=window.__onNativeNotification;
+  window.__onNativeNotification=function(action,ids){if(action==="deals"){window.__mbFavDealsOpen();return;}if(typeof prevN==="function")return prevN(action,ids);};
+  if(window.__pendingNativeNotification&&window.__pendingNativeNotification[0]==="deals"){window.__pendingNativeNotification=null;setTimeout(window.__mbFavDealsOpen,1500);}
+
+  // Instellingen → Meldingen: eigen kaart voor dit seintje.
+  function settingsCard(){
+    var page=document.getElementById("notificationSettingsMenuSub");if(!page||page.querySelector("#mbFavDealSettings"))return;
+    var first=page.querySelector(".notificationCard");if(!first)return;
+    var set=getSet(),d=document.createElement("div");d.className="notificationCard mbFdSet";d.id="mbFavDealSettings";
+    var dayOpts=[2,3,4,5,6,7,1].map(function(v){return '<option value="'+v+'"'+(String(v)===set.day?' selected':'')+'>'+DAYS[v]+'</option>';}).join("");
+    var tOpts=[];for(var h=7;h<=21;h++){["00","30"].forEach(function(m){var t=String(h).padStart(2,"0")+":"+m;tOpts.push('<option'+(t===set.time?' selected':'')+'>'+t+'</option>');});}
+    var sh=shops().map(nameOf).join(" · ")||"Kies je winkels in de Folder";
+    d.innerHTML='<div class="notificationCardHeader"><div class="notificationIcon"><i class="fa-solid fa-tag"></i></div><div><div class="notificationTitle">Aanbiedingen van vaste producten</div>'+
+      '<div class="notificationDescription">Eén seintje per week als producten die je vaak koopt (of een ⭐ gaf) in de aanbieding zijn.</div></div></div>'+
+      '<label class="notificationSwitchRow"><span><strong>Seintje inschakelen</strong><small>Alleen als er echt iets in de aanbieding is.</small></span><input type="checkbox" id="mbFdOn"'+(set.on?' checked':'')+'></label>'+
+      '<div class="notificationField"><label for="mbFdDay">Dag</label><select id="mbFdDay">'+dayOpts+'</select></div>'+
+      '<div class="notificationField"><label for="mbFdTime">Tijd</label><select id="mbFdTime">'+tOpts.join("")+'</select></div>'+
+      '<div class="notificationField"><label>Winkels</label><span class="mbFdShops">'+esc(sh)+'</span></div>'+
+      '<label class="notificationSwitchRow"><span><strong>Ook bij kleine kortingen</strong><small>Uit = alleen vanaf 20% korting of acties als 1+1 gratis.</small></span><input type="checkbox" id="mbFdSmall"'+(set.small?' checked':'')+'></label>'+
+      '<div class="mbFdHint">⭐ Houd een product op je lijst ingedrukt en kies <b>Maak vast product</b>.</div>';
+    first.parentNode.insertBefore(d,first.nextSibling);
+    function save(){var s={on:d.querySelector("#mbFdOn").checked,day:d.querySelector("#mbFdDay").value,time:d.querySelector("#mbFdTime").value,small:d.querySelector("#mbFdSmall").checked};putSet(s);lastRun=0;later(true);
+      toast(s.on?"Je krijgt op "+DAYS[s.day].toLowerCase()+" om "+s.time+" een seintje als je vaste producten in de aanbieding zijn.":"Het aanbiedingen-seintje staat uit.");}
+    d.querySelectorAll("input,select").forEach(function(x){x.addEventListener("change",save);});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",settingsCard);else settingsCard();
+  setTimeout(settingsCard,2000);
+})();
+</script>
+
 </body>
 
 
