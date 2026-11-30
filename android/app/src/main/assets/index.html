@@ -22005,6 +22005,10 @@ body.dark-theme .appCalIcon{background:#2d3a30!important;color:#cfe8d5!important
 .familyMenuItem.mbTipRow>i.mbTipIc .mbWaLogo{width:20px;height:22px}
 .mbWaBtn:active{transform:scale(.98)}
 
+/* Telefoon: geen 'blijvende' hover-kleur na een tik (bijv. na sluiten van een venster). */
+@media (hover:none){html body .app #familyMenuMain .familyMenuItem.familyMenuPrimary:not(.proMenuCard):hover{background:transparent!important}
+html body .app #familyMenuMain .familyMenuItem.familyMenuPrimary:not(.proMenuCard):active{background:rgba(63,91,69,.08)!important}
+html body.dark-theme .app #familyMenuMain .familyMenuItem.familyMenuPrimary:not(.proMenuCard):active{background:rgba(255,255,255,.06)!important}}
 .familyMenuItem.mbTipRow{text-align:left}
 .familyMenuItem.mbTipRow>span{text-align:left;flex:1}
 .familyMenuItem.mbTipRow>i.mbTipIc{display:inline-flex!important;align-items:center;justify-content:center}
@@ -22261,6 +22265,31 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
 })();
 </script>
 
+<script id="mbNoStickyHover">
+/* Telefoons hebben geen muis: een ":hover"-kleur blijft daar hangen na een lichte tik.
+   Op apparaten zonder muis halen we alle hover-stijlen weg; :active (drukken) blijft wel werken. */
+(function(){
+  try{if(!window.matchMedia||!matchMedia("(hover:none)").matches)return;}catch(e){return;}
+  function clean(list){
+    for(var i=list.length-1;i>=0;i--){
+      var r=list[i];
+      try{
+        if(r.cssRules&&r.type!==1){clean(r.cssRules);continue;}
+        if(r.selectorText&&r.selectorText.indexOf(":hover")>=0){
+          var keep=r.selectorText.split(",").filter(function(x){return x.indexOf(":hover")<0;});
+          if(keep.length)r.selectorText=keep.join(",");else list===r.parentStyleSheet.cssRules||!r.parentRule?r.parentStyleSheet.deleteRule(i):r.parentRule.deleteRule(i);
+        }
+      }catch(e){}
+    }
+  }
+  function run(){for(var i=0;i<document.styleSheets.length;i++){try{clean(document.styleSheets[i].cssRules);}catch(e){}}}
+  run();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);
+  window.addEventListener("load",run);
+  // Stijlen die later worden toegevoegd (bijvoorbeeld door een update-script) ook opschonen.
+  try{new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.tagName==="STYLE";});}))run();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
 </body>
 
 
