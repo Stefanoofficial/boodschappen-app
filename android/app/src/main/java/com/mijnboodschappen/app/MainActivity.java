@@ -605,6 +605,27 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Update 1.3.0: toont het officiele review-venster van Google Play.
+         *  Google bepaalt zelf of het echt verschijnt (quotum); er komt nooit een foutmelding. */
+        @JavascriptInterface
+        public void requestReview() {
+            runOnUiThread(() -> {
+                try {
+                    final com.google.android.play.core.review.ReviewManager manager =
+                            com.google.android.play.core.review.ReviewManagerFactory.create(MainActivity.this);
+                    manager.requestReviewFlow().addOnCompleteListener(task -> {
+                        if (task.isSuccessful()) {
+                            try {
+                                manager.launchReviewFlow(MainActivity.this, task.getResult());
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    });
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
         /** Opent de Play Store op deze app (om bij te werken). */
         @JavascriptInterface
         public void openPlayStore() {
