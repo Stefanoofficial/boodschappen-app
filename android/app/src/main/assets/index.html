@@ -6781,6 +6781,11 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
       <span>Feedback</span>
       <i class="fa-solid fa-chevron-right familyMenuArrow"></i>
     </button>
+    <button type="button" class="familyMenuItem familyMenuPrimary" onclick="mbRateApp(event)">
+      <i class="fa-solid"><svg viewBox="0 0 576 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.125em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg></i>
+      <span>Beoordeel de app</span>
+      <i class="fa-solid fa-chevron-right familyMenuArrow"></i>
+    </button>
     <button type="button" class="familyMenuItem familyMenuPrimary" onclick="showAboutHelp(event)">
       <i class="fa-solid fa-circle-question"></i>
       <span>Help &amp; uitleg</span>
@@ -7321,7 +7326,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.2.0</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.3.0</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
     </div>
     <button type="button" class="familyMenuItem aboutHelpLink" onclick="showAboutHelp(event)">
@@ -7488,6 +7493,11 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
       <div class="helpQuestion"><i class="fa-solid fa-users"></i><span>Iemand uitnodigen via WhatsApp</span></div>
       <p>Bij de <strong>Familiecode</strong> en de <strong>Deelcode</strong> van een gedeelde lijst staat de groene knop <strong>Uitnodigen via WhatsApp</strong>. WhatsApp opent dan met een kant-en-klaar bericht: de link naar de app, waar de ander moet tikken en jouw code. Je kiest zelf naar wie het gaat en tikt op verzenden.</p>
       <p>Ken je iemand die de app ook handig vindt? Tik in <strong>Meer</strong> op <strong>Tip de app aan een vriend</strong>. Staat WhatsApp niet op je telefoon, dan opent het gewone deelmenu.</p>
+    </div>
+
+    <div class="helpSection">
+      <div class="helpQuestion"><i class="fa-solid"><svg viewBox="0 0 576 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.125em"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg></i><span>De app beoordelen</span></div>
+      <p>Vind je Mijn Boodschappen handig? Via <strong>Meer → Beoordeel de app</strong> laat je een review achter in Google Play. Na een paar keer gebruik kan de app je ook één keer het beoordelingsvenster van Google Play laten zien; daarna vraagt de app het nooit meer. Mis je iets of werkt iets niet goed? Laat het weten via <strong>Meer → Feedback</strong>.</p>
     </div>
 
     <div class="helpGroup">Mijn Boodschappen Pro</div>
@@ -8525,7 +8535,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.2.0"
+          Versie: window.__appVersion ? window.__appVersion() : "1.3.0"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -19945,7 +19955,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.2.0";
+  var WEB_VERSION="1.3.0";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
@@ -20406,7 +20416,7 @@ body.dark-theme .dealShopChip.active{background:#4f8a62;color:#fff}
     var fav=!!(window.__mbIsStar&&window.__mbIsStar(it.text));
     if(!multi&&!window.__mbToggleStar){if(window.__mbPickAisle)window.__mbPickAisle(idx);return;}
     var ov=familyDialogBase("fa-hand-pointer",esc(String(it.text)),'<div class="familyDialogText">Wat wil je doen?</div>',
-      (window.__mbToggleStar?'<button type="button" class="familyDialogBtn shopAlt mbFavOpt'+(fav?' on':'')+'" data-f="1">'+(fav?'<span class="mbFavIc">☆</span><span>Geen vast product meer</span>':'<span class="mbFavIc">★</span><span>Maak vast product<small>Seintje als het in de aanbieding is</small></span>')+'</button>':'')+
+      (window.__mbToggleStar?'<button type="button" class="familyDialogBtn shopAlt mbFavOpt'+(fav?' on':'')+'" data-f="1">'+(fav?'<span class="mbFavIc">☆</span><span>Geen vast product meer</span>':'<span class="mbFavIc">★</span><span>Maak vast product<small>Melding als het in de aanbieding is</small></span>')+'</button>':'')+
       others.map(function(k){return '<button type="button" class="familyDialogBtn shopAlt" data-k="'+esc(k)+'"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> Naar '+esc(nameOf(k))+'</button>';}).join("")+
       '<button type="button" class="familyDialogBtn shopAlt" data-a="1"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Andere afdeling</button>'+
       '<button type="button" class="familyDialogBtn familyDialogCancel">Annuleren</button>');
@@ -22043,7 +22053,10 @@ body.dark-theme .mbFdRow{border-color:#2c3830}body.dark-theme .mbFdImg{backgroun
 body.dark-theme .mbFdAdd{background:#1f3a29;color:#6fdc94}
 .mbFdSet select{font:inherit;font-size:15px;border:1px solid #d6e2d9;border-radius:12px;padding:9px 10px;background:#fff;color:inherit;min-width:140px}
 body.dark-theme .mbFdSet select{background:#1b231e;border-color:#34443a}
-.mbFdSet .mbFdShops{font-size:13px;color:#5d7466;text-align:right}
+.mbFdSet .mbFdShops{display:block;font-size:14px;color:#5d7466;margin-bottom:12px}
+.mbFdSet .notificationField select{width:100%;min-height:48px}
+.mbFdSet .notificationSwitchRow>span{flex:1;min-width:0}
+.mbFdSet .notificationSwitchRow>input{flex:none!important}
 .mbFdHint{background:#fff6df;border:1px solid #f3dfa5;border-radius:14px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:8px 0 4px}
 body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
 </style>
@@ -22100,7 +22113,7 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
   var STAR_KEY="mbFavStars",SET_KEY="mbFavDealSet";
   var DAYS={1:"Zondag",2:"Maandag",3:"Dinsdag",4:"Woensdag",5:"Donderdag",6:"Vrijdag",7:"Zaterdag"};
   function getSet(){var s={};try{s=JSON.parse(localStorage.getItem(SET_KEY)||"{}")||{};}catch(e){}
-    return {on:s.on!==false,day:String(s.day||"2"),time:String(s.time||"09:00"),small:!!s.small};}
+    return {on:s.on!==false,day:String(s.day||"2"),time:String(s.time||"09:00"),small:false};}
   function putSet(s){try{localStorage.setItem(SET_KEY,JSON.stringify(s));}catch(e){}}
   // Sterretjes: op de telefoon en (als je bent ingelogd) in je account.
   var stars={};try{stars=JSON.parse(localStorage.getItem(STAR_KEY)||"{}")||{};}catch(e){}
@@ -22117,8 +22130,8 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
   function isStar(t){return !!stars[norm(t)];}
   function toggleStar(t){
     var k=norm(t);if(!k)return;
-    if(stars[k]){delete stars[k];toast("⭐ "+esc(t)+" is geen vast product meer.");}
-    else{stars[k]=String(t).trim().slice(0,80);toast("⭐ "+esc(t)+" is een vast product. Je krijgt een seintje als het in de aanbieding is.");}
+    if(stars[k]){delete stars[k];toast("Geen vast product meer");}
+    else{stars[k]=String(t).trim().slice(0,80);toast("★ Vast product");}
     saveStars();paintStars();later(true);
   }
   function items(){try{return Array.isArray(boodschappen)?boodschappen:[];}catch(e){return [];}}
@@ -22206,9 +22219,9 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     var add=(want-t.getDay()+7)%7;t.setDate(t.getDate()+add);if(t.getTime()<=Date.now()+60000)t.setDate(t.getDate()+7);return t;
   }
   function alertText(list){
-    var first=list.slice(0,2).map(function(r){return r.v.text+" "+tagOf(r.p)+" bij "+nameOf(r.k);});
-    var rest=list.length-first.length,sv=saving(list);
-    return first.join(", ")+(rest>0?" en nog "+rest+(rest===1?" product":" producten"):"")+"."+(sv>=0.5?" Bespaar ± "+money(sv)+".":"");
+    var first=list.slice(0,2).map(function(r){return r.v.text+" "+tagOf(r.p);});
+    var rest=list.length-first.length;
+    return first.join(" · ")+(rest>0?" en nog "+rest:"");
   }
   async function scheduleAlert(){
     var a=A();if(!a||typeof a.setDealAlert!=="function")return;
@@ -22221,7 +22234,7 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
       if(from&&from<=atIso){list=nx;week="next";}}catch(e){}
     if(!list.length){try{a.setDealAlert("");}catch(e){}return;}
     var n=list.length;
-    var payload={at:at.getTime(),title:n+(n===1?" van je vaste producten is":" van je vaste producten zijn")+" in de aanbieding 🏷️",text:alertText(list),week:week};
+    var payload={at:at.getTime(),title:n===1?"Vast product in de aanbieding":n+" vaste producten in de aanbieding",text:alertText(list),week:week};
     try{a.setDealAlert(JSON.stringify(payload));}catch(e){}
   }
   var busy=false,lastRun=0,tmr=null;
@@ -22241,23 +22254,21 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
 
   // Instellingen → Meldingen: eigen kaart voor dit seintje.
   function settingsCard(){
-    var page=document.getElementById("notificationSettingsMenuSub");if(!page||page.querySelector("#mbFavDealSettings"))return;
-    var first=page.querySelector(".notificationCard");if(!first)return;
-    var set=getSet(),d=document.createElement("div");d.className="notificationCard mbFdSet";d.id="mbFavDealSettings";
+    var page=document.getElementById("notificationSettingsMenuSub");if(!page||document.getElementById("mbFavDealSettings"))return;
+    var pantry=document.getElementById("pantryNotifyBlock");if(!pantry)return;
+    var set=getSet(),d=document.createElement("div");d.className="pantryNotifyBlock mbFdSet";d.id="mbFavDealSettings";
     var dayOpts=[2,3,4,5,6,7,1].map(function(v){return '<option value="'+v+'"'+(String(v)===set.day?' selected':'')+'>'+DAYS[v]+'</option>';}).join("");
     var tOpts=[];for(var h=7;h<=21;h++){["00","30"].forEach(function(m){var t=String(h).padStart(2,"0")+":"+m;tOpts.push('<option'+(t===set.time?' selected':'')+'>'+t+'</option>');});}
     var sh=shops().map(nameOf).join(" · ")||"Kies je winkels in de Folder";
-    d.innerHTML='<div class="notificationCardHeader"><div class="notificationIcon"><i class="fa-solid fa-tag"></i></div><div><div class="notificationTitle">Aanbiedingen van vaste producten</div>'+
-      '<div class="notificationDescription">Eén seintje per week als producten die je vaak koopt (of een ⭐ gaf) in de aanbieding zijn.</div></div></div>'+
-      '<label class="notificationSwitchRow"><span><strong>Seintje inschakelen</strong><small>Alleen als er echt iets in de aanbieding is.</small></span><input type="checkbox" id="mbFdOn"'+(set.on?' checked':'')+'></label>'+
+    d.innerHTML='<div class="pantryNotifyHead"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>Aanbiedingen</span></div>'+
+      '<div class="pantryNotifyDesc">Eén melding per week als je vaste producten flink in de aanbieding zijn.</div>'+
+      '<label class="notificationSwitchRow"><span><strong>Melding inschakelen</strong></span><input type="checkbox" id="mbFdOn"'+(set.on?' checked':'')+'></label>'+
       '<div class="notificationField"><label for="mbFdDay">Dag</label><select id="mbFdDay">'+dayOpts+'</select></div>'+
       '<div class="notificationField"><label for="mbFdTime">Tijd</label><select id="mbFdTime">'+tOpts.join("")+'</select></div>'+
-      '<div class="notificationField"><label>Winkels</label><span class="mbFdShops">'+esc(sh)+'</span></div>'+
-      '<label class="notificationSwitchRow"><span><strong>Ook bij kleine kortingen</strong><small>Uit = alleen vanaf 20% korting of acties als 1+1 gratis.</small></span><input type="checkbox" id="mbFdSmall"'+(set.small?' checked':'')+'></label>'+
-      '<div class="mbFdHint">⭐ Houd een product op je lijst ingedrukt en kies <b>Maak vast product</b>.</div>';
-    first.parentNode.insertBefore(d,first.nextSibling);
-    function save(){var s={on:d.querySelector("#mbFdOn").checked,day:d.querySelector("#mbFdDay").value,time:d.querySelector("#mbFdTime").value,small:d.querySelector("#mbFdSmall").checked};putSet(s);lastRun=0;later(true);
-      toast(s.on?"Je krijgt op "+DAYS[s.day].toLowerCase()+" om "+s.time+" een seintje als je vaste producten in de aanbieding zijn.":"Het aanbiedingen-seintje staat uit.");}
+      '';
+    pantry.parentNode.insertBefore(d,pantry);
+    function save(){var s={on:d.querySelector("#mbFdOn").checked,day:d.querySelector("#mbFdDay").value,time:d.querySelector("#mbFdTime").value,small:false};putSet(s);lastRun=0;later(true);
+      toast(s.on?"Opgeslagen":"Melding staat uit");}
     d.querySelectorAll("input,select").forEach(function(x){x.addEventListener("change",save);});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",settingsCard);else settingsCard();
@@ -22288,6 +22299,40 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
   window.addEventListener("load",run);
   // Stijlen die later worden toegevoegd (bijvoorbeeld door een update-script) ook opschonen.
   try{new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.tagName==="STYLE";});}))run();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
+<script id="mbReviewPrompt">
+/* Update 1.3.0: review-vraag.
+   - Automatisch maar EEN keer ooit: bij de 3e bewaarde boodschappenronde, en pas als de app al minstens 5 dagen wordt gebruikt.
+   - Geen vraag vooraf ("vind je de app leuk?"): dat staat Google niet toe. Het venster is van Google zelf.
+   - Meer -> "Beoordeel de app" opent altijd de Play Store. */
+(function(){
+  var K_FIRST="mbFirstUse",K_ROUNDS="mbRoundsSaved",K_ASKED="mbReviewAsked";
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  if(!get(K_FIRST))set(K_FIRST,String(Date.now()));
+  function A(){try{return (typeof AndroidApp!=="undefined")?AndroidApp:null;}catch(e){return null;}}
+  window.mbRateApp=function(ev){
+    if(ev&&ev.stopPropagation)ev.stopPropagation();
+    var a=A();
+    if(a&&typeof a.openPlayStore==="function"){try{a.openPlayStore();return;}catch(e){}}
+    try{window.open("https://play.google.com/store/apps/details?id=com.mijnboodschappen.app","_blank");}catch(e){}
+  };
+  function maybeAsk(){
+    if(get(K_ASKED))return;
+    var a=A();if(!a||typeof a.requestReview!=="function")return;
+    var n=parseInt(get(K_ROUNDS)||"0",10)||0;
+    var days=(Date.now()-(parseInt(get(K_FIRST)||"0",10)||Date.now()))/864e5;
+    if(n<3||days<5)return;
+    set(K_ASKED,String(Date.now()));
+    setTimeout(function(){try{a.requestReview();}catch(e){}},1500);
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest&&e.target.closest(".roundSave");
+    if(!t)return;
+    set(K_ROUNDS,String((parseInt(get(K_ROUNDS)||"0",10)||0)+1));
+    maybeAsk();
+  },true);
 })();
 </script>
 </body>
