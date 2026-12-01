@@ -180,7 +180,7 @@ public class NotificationReceiver extends BroadcastReceiver {
                     "Aanbiedingen",
                     NotificationManager.IMPORTANCE_DEFAULT
             );
-            channel.setDescription("Eén seintje per week als je vaste producten in de aanbieding zijn.");
+            channel.setDescription("Eén melding per week als je vaste producten in de aanbieding zijn.");
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
         }
