@@ -19548,23 +19548,24 @@ body.dark-theme .mbConsentLinks button{background:#2c3b31;color:#9fd3ac}body.dar
     requestAnimationFrame(function(){ov.classList.add("familyDialogShown");});
     return ov;
   }
-  window.openReminderDayPicker=function(event){
+  window.openReminderDayPicker=function(event,inputId,done){
     if(event){event.preventDefault&&event.preventDefault();event.stopPropagation&&event.stopPropagation();}
-    var input=document.getElementById("shoppingReminderDay");var cur=input?String(input.value||"2"):"2";
+    var input=document.getElementById(typeof inputId==="string"?inputId:"shoppingReminderDay");if(typeof done!=="function")done=null;var cur=input?String(input.value||"2"):"2";
     var html=DAYS.map(function(d){return '<button type="button" class="mbSelOpt'+(d[0]===cur?' sel':'')+'" role="option" aria-selected="'+(d[0]===cur)+'" data-day="'+d[0]+'"><i class="fa-solid fa-check" aria-hidden="true"></i><span>'+d[1]+'</span></button>';}).join("");
     var ov=makePicker("fa-calendar-days","Dag kiezen",html,"");
     ov.querySelector(".mbPickBody").addEventListener("click",function(e){
       var b=e.target.closest("[data-day]");if(!b)return;e.stopPropagation();
       if(input)input.value=b.getAttribute("data-day");
-      try{updateReminderPickerLabels();}catch(_){}
       closePicker();
+      if(done){try{done();}catch(_){}return;}
+      try{updateReminderPickerLabels();}catch(_){}
       try{saveNotificationSettings();}catch(_){}
     });
     var sel=ov.querySelector(".mbSelOpt.sel");if(sel)try{sel.focus({preventScroll:true});}catch(_){}
   };
-  window.openReminderTimePicker=function(event){
+  window.openReminderTimePicker=function(event,inputId,done){
     if(event){event.preventDefault&&event.preventDefault();event.stopPropagation&&event.stopPropagation();}
-    var input=document.getElementById("shoppingReminderTime");
+    var input=document.getElementById(typeof inputId==="string"?inputId:"shoppingReminderTime");if(typeof done!=="function")done=null;
     var p=String((input&&input.value)||"18:00").split(":");var h=("0"+(parseInt(p[0],10)||0)).slice(-2),m=("0"+(parseInt(p[1],10)||0)).slice(-2);
     var mins=[];for(var i=0;i<60;i+=5)mins.push(("0"+i).slice(-2));if(mins.indexOf(m)<0){mins.push(m);mins.sort();}
     var hrs=[];for(var j=0;j<24;j++)hrs.push(("0"+j).slice(-2));
@@ -19584,8 +19585,9 @@ body.dark-theme .mbConsentLinks button{background:#2c3b31;color:#9fd3ac}body.dar
     ov.querySelector('[data-pick="ok"]').addEventListener("click",function(e){
       e.stopPropagation();
       if(input)input.value=h+":"+m;
-      try{updateReminderPickerLabels();}catch(_){}
       closePicker();
+      if(done){try{done();}catch(_){}return;}
+      try{updateReminderPickerLabels();}catch(_){}
       try{saveNotificationSettings();}catch(_){}
     });
     draw();
@@ -22257,19 +22259,20 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     var page=document.getElementById("notificationSettingsMenuSub");if(!page||document.getElementById("mbFavDealSettings"))return;
     var pantry=document.getElementById("pantryNotifyBlock");if(!pantry)return;
     var set=getSet(),d=document.createElement("div");d.className="pantryNotifyBlock mbFdSet";d.id="mbFavDealSettings";
-    var dayOpts=[2,3,4,5,6,7,1].map(function(v){return '<option value="'+v+'"'+(String(v)===set.day?' selected':'')+'>'+DAYS[v]+'</option>';}).join("");
-    var tOpts=[];for(var h=7;h<=21;h++){["00","30"].forEach(function(m){var t=String(h).padStart(2,"0")+":"+m;tOpts.push('<option'+(t===set.time?' selected':'')+'>'+t+'</option>');});}
     var sh=shops().map(nameOf).join(" · ")||"Kies je winkels in de Folder";
     d.innerHTML='<div class="pantryNotifyHead"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>Aanbiedingen</span></div>'+
       '<div class="pantryNotifyDesc">Eén melding per week als je vaste producten flink in de aanbieding zijn.</div>'+
       '<label class="notificationSwitchRow"><span><strong>Melding inschakelen</strong></span><input type="checkbox" id="mbFdOn"'+(set.on?' checked':'')+'></label>'+
-      '<div class="notificationField"><label for="mbFdDay">Dag</label><select id="mbFdDay">'+dayOpts+'</select></div>'+
-      '<div class="notificationField"><label for="mbFdTime">Tijd</label><select id="mbFdTime">'+tOpts.join("")+'</select></div>'+
+      '<div class="notificationField"><label for="mbFdDayBtn">Dag</label><input type="hidden" id="mbFdDay" value="'+esc(set.day)+'"><button type="button" id="mbFdDayBtn" class="notificationPickerButton"><span id="mbFdDayText">'+esc(DAYS[set.day]||"Maandag")+'</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></div>'+
+      '<div class="notificationField"><label for="mbFdTimeBtn">Tijd</label><input type="hidden" id="mbFdTime" value="'+esc(set.time)+'"><button type="button" id="mbFdTimeBtn" class="notificationPickerButton"><span id="mbFdTimeText">'+esc(set.time)+'</span><i class="fa-regular fa-clock" aria-hidden="true"></i></button></div>'+
       '';
     pantry.parentNode.insertBefore(d,pantry);
     function save(){var s={on:d.querySelector("#mbFdOn").checked,day:d.querySelector("#mbFdDay").value,time:d.querySelector("#mbFdTime").value,small:false};putSet(s);lastRun=0;later(true);
       toast(s.on?"Opgeslagen":"Melding staat uit");}
-    d.querySelectorAll("input,select").forEach(function(x){x.addEventListener("change",save);});
+    d.querySelector("#mbFdOn").addEventListener("change",save);
+    function labels(){var t=d.querySelector("#mbFdDayText");if(t)t.textContent=DAYS[d.querySelector("#mbFdDay").value]||"";var u=d.querySelector("#mbFdTimeText");if(u)u.textContent=d.querySelector("#mbFdTime").value;}
+    d.querySelector("#mbFdDayBtn").addEventListener("click",function(e){window.openReminderDayPicker(e,"mbFdDay",function(){labels();save();});});
+    d.querySelector("#mbFdTimeBtn").addEventListener("click",function(e){window.openReminderTimePicker(e,"mbFdTime",function(){labels();save();});});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",settingsCard);else settingsCard();
   setTimeout(settingsCard,2000);
