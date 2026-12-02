@@ -19103,6 +19103,8 @@ body.dark-theme .dealFolderBtn{background:#202923;border-color:#38453b;color:#9f
     el.__refresh();
     if(multi){
       // Meerdere soorten: tik op de kaart (of +) en kies de soort.
+      // Foto: groot bekijken, net als bij één product. De rest van de kaart opent de soorten.
+      if(img)box.addEventListener("click",function(e){e.stopPropagation();bigPhoto(p);});
       el.addEventListener("click",function(e){e.stopPropagation();openSheet(bd);});
       b.addEventListener("click",function(e){e.stopPropagation();openSheet(bd);});
     }else{
