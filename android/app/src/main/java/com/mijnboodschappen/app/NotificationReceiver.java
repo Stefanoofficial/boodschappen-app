@@ -59,10 +59,10 @@ public class NotificationReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    "Boodschappenherinneringen",
+                    Lang.t(context, "Boodschappenherinneringen", "Shopping reminders"),
                     NotificationManager.IMPORTANCE_HIGH
             );
-            channel.setDescription("Wekelijkse herinnering om je boodschappenlijst te bekijken.");
+            channel.setDescription(Lang.t(context, "Wekelijkse herinnering om je boodschappenlijst te bekijken.", "Weekly reminder to check your shopping list."));
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
         }
@@ -86,8 +86,8 @@ public class NotificationReceiver extends BroadcastReceiver {
                     .setPriority(android.app.Notification.PRIORITY_HIGH);
         }
         builder.setSmallIcon(smallIcon(context))
-                .setContentTitle("Tijd voor je boodschappen")
-                .setContentText("Bekijk je boodschappenlijst en werk deze bij.")
+                .setContentTitle(Lang.t(context, "Tijd voor je boodschappen", "Time for your groceries"))
+                .setContentText(Lang.t(context, "Bekijk je boodschappenlijst en werk deze bij.", "Check your shopping list and update it."))
                 .setAutoCancel(true);
         if (contentIntent != null) builder.setContentIntent(contentIntent);
 
@@ -115,7 +115,7 @@ public class NotificationReceiver extends BroadcastReceiver {
         } catch (Exception e) {
             return;
         }
-        String title = alert.optString("title", "Voorraad");
+        String title = alert.optString("title", Lang.t(context, "Voorraad", "Pantry"));
         String text = alert.optString("text", "");
         String ids = alert.optString("ids", "");
         int notificationId = 6000 + (alert.optInt("nid", 0) & 0xfff);
@@ -123,10 +123,10 @@ public class NotificationReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     PANTRY_CHANNEL_ID,
-                    "Voorraad",
+                    Lang.t(context, "Voorraad", "Pantry"),
                     NotificationManager.IMPORTANCE_DEFAULT
             );
-            channel.setDescription("Meldingen over producten die bijna over de datum of bijna op zijn.");
+            channel.setDescription(Lang.t(context, "Meldingen over producten die bijna over de datum of bijna op zijn.", "Notifications about products that are almost expired or almost gone."));
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
         }
@@ -150,7 +150,7 @@ public class NotificationReceiver extends BroadcastReceiver {
                 JSONObject a = actions.optJSONObject(i);
                 if (a == null) continue;
                 String key = a.optString("a", "open");
-                String label = a.optString("label", "Openen");
+                String label = a.optString("label", Lang.t(context, "Openen", "Open"));
                 PendingIntent pi = openAppIntent(context, key, ids, notificationId, notificationId * 10 + i + 1);
                 builder.addAction(new android.app.Notification.Action.Builder(
                         smallIcon(context), label, pi).build());
@@ -171,16 +171,16 @@ public class NotificationReceiver extends BroadcastReceiver {
             return;
         }
         AlertScheduler.prefs(context).edit().remove(AlertScheduler.KEY_DEAL).apply();
-        String title = alert.optString("title", "Je vaste producten zijn in de aanbieding");
+        String title = alert.optString("title", Lang.t(context, "Je vaste producten zijn in de aanbieding", "Your regular products are on sale"));
         String text = alert.optString("text", "");
         int notificationId = 4201;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     DEAL_CHANNEL_ID,
-                    "Aanbiedingen",
+                    Lang.t(context, "Aanbiedingen", "Deals"),
                     NotificationManager.IMPORTANCE_DEFAULT
             );
-            channel.setDescription("Eén melding per week als je vaste producten in de aanbieding zijn.");
+            channel.setDescription(Lang.t(context, "Eén melding per week als je vaste producten in de aanbieding zijn.", "One notification a week when your regular products are on sale."));
             NotificationManager manager = context.getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
         }

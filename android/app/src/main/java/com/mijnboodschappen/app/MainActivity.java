@@ -393,7 +393,7 @@ public class MainActivity extends Activity {
                     && grantResults[0] == PackageManager.PERMISSION_GRANTED;
             if (granted) {
                 if (pendingTestNotification) {
-                    showNotification("Testmelding", "Meldingen van Mijn Boodschappen werken.");
+                    showNotification(Lang.t(MainActivity.this, "Testmelding", "Test notification"), Lang.t(MainActivity.this, "Meldingen van Mijn Boodschappen werken.", "Notifications from Mijn Boodschappen are working."));
                     notifyWebStatus("Testmelding verzonden.");
                 }
                 if (pendingReminderDay != null && pendingReminderTime != null) {
@@ -481,10 +481,10 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     NOTIFICATION_CHANNEL_ID,
-                    "Boodschappenherinneringen",
+                    Lang.t(this, "Boodschappenherinneringen", "Shopping reminders"),
                     NotificationManager.IMPORTANCE_HIGH
             );
-            channel.setDescription("Wekelijkse herinnering om je boodschappenlijst te bekijken.");
+            channel.setDescription(Lang.t(this, "Wekelijkse herinnering om je boodschappenlijst te bekijken.", "Weekly reminder to check your shopping list."));
             NotificationManager manager = getSystemService(NotificationManager.class);
             if (manager != null) manager.createNotificationChannel(channel);
         }
@@ -548,6 +548,12 @@ public class MainActivity extends Activity {
     }
 
     private class AppBridge {
+        /** De app geeft door welke taal gekozen is (nl of en), voor de teksten in meldingen. */
+        @JavascriptInterface
+        public void setLanguage(String lang) {
+            Lang.set(MainActivity.this, lang);
+        }
+
         // ---------- Inloggen met Google ----------
         @JavascriptInterface
         public boolean googleSignInAvailable() { return googleSignIn != null; }
@@ -579,7 +585,7 @@ public class MainActivity extends Activity {
                     startActivity(wa);
                 } catch (Exception e) {
                     try {
-                        startActivity(Intent.createChooser(send, "Delen via"));
+                        startActivity(Intent.createChooser(send, Lang.t(MainActivity.this, "Delen via", "Share via")));
                     } catch (Exception ignored) {
                     }
                 }
@@ -685,8 +691,8 @@ public class MainActivity extends Activity {
                     return;
                 }
                 showNotification(
-                        "Testmelding",
-                        "Meldingen van Mijn Boodschappen werken."
+                        Lang.t(MainActivity.this, "Testmelding", "Test notification"),
+                        Lang.t(MainActivity.this, "Meldingen van Mijn Boodschappen werken.", "Notifications from Mijn Boodschappen are working.")
                 );
                 notifyWebStatus("Testmelding verzonden.");
             });
