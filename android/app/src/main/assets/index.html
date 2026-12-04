@@ -22435,14 +22435,20 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     set.parentNode.insertBefore(b,set.nextSibling);
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addRow);else addRow();
-  /* Na het wisselen van taal: terug naar Meer, bij de schakelaar (niet naar de lijst) */
+  /* Na het wisselen van taal: meteen terug naar Meer, bij de schakelaar, zonder dat de lijst eerst voorbijflitst */
   (function(){var back=null;try{back=sessionStorage.getItem("mbLangBack");sessionStorage.removeItem("mbLangBack");}catch(e){}
-    if(!back)return;var n=0;
+    if(!back)return;
+    var st=document.createElement("style");st.id="mbLangHide";st.textContent=".app{opacity:0!important;transition:none!important}";(document.head||document.documentElement).appendChild(st);
+    function show(){var x=document.getElementById("mbLangHide");if(x){x.remove();var a=document.querySelector(".app");if(a){a.style.transition="opacity .18s";a.style.opacity="1";setTimeout(function(){a.style.transition="";a.style.opacity="";},250);}}}
+    function toMore(){try{if(typeof window.showMoreView==="function")window.showMoreView();}catch(e){}addRow();var r=document.getElementById("mbLangRow");if(r&&r.scrollIntoView)r.scrollIntoView({block:"center"});}
+    var n=0,okCount=0;
     (function go(){n++;
-      var ready=document.body&&document.body.classList.contains("logged-in")&&typeof window.showMoreView==="function";
-      if(!ready){if(n<60)setTimeout(go,250);return;}
-      setTimeout(function(){try{window.showMoreView();}catch(e){}
-        setTimeout(function(){addRow();var r=document.getElementById("mbLangRow");if(r&&r.scrollIntoView)r.scrollIntoView({block:"center"});},250);},300);
+      var app=document.querySelector(".app"),inMore=app&&app.classList.contains("more-active");
+      var logged=document.body&&document.body.classList.contains("logged-in");
+      if(logged){ if(!inMore){toMore();okCount=0;} else okCount++; }
+      if(logged&&inMore&&okCount>=3){show();return;}   // een paar keer achter elkaar in Meer: klaar
+      if(n>40){show();return;}                          // na ±4 sec altijd zichtbaar maken
+      setTimeout(go,100);
     })();})();
   setTimeout(addRow,1500);
   if(lang!=="en")return;
