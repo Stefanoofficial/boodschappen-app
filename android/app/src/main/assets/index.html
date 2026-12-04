@@ -4,6 +4,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <meta charset="UTF-8">
+<script id="mbLangEarly">try{if(sessionStorage.getItem("mbLangBack")){document.write('<style id="mbLangEarlyCss">html{background:#eef6f0}body>*:not(#mbLangSpin){visibility:hidden!important}</style>');}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mijn Boodschappen</title>
@@ -22399,7 +22400,7 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
   try{if(window.AndroidApp&&typeof window.AndroidApp.setLanguage==="function")window.AndroidApp.setLanguage(lang);}catch(e){}
   function spinner(txt){
     if(document.getElementById("mbLangSpin"))return;
-    var d=document.createElement("div");d.id="mbLangSpin";d.setAttribute("aria-live","polite");
+    var d=document.createElement("div");d.id="mbLangSpin";d.setAttribute("aria-live","polite");d.setAttribute("data-no-tr","");
     d.innerHTML='<div class="mbLsRing"></div><div class="mbLsTxt">'+txt+'</div>';
     (document.body||document.documentElement).appendChild(d);
   }
@@ -22451,6 +22452,7 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     var txt=lang==="en"?"Switching to English…":"Naar Nederlands…";
     (function put(){if(document.body)spinner(txt);else setTimeout(put,20);})();
     function show(){var sp=document.getElementById("mbLangSpin");if(sp){sp.style.transition="opacity .2s";sp.style.opacity="0";setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},220);}
+      var ec=document.getElementById("mbLangEarlyCss");if(ec)ec.remove();
       var x=document.getElementById("mbLangHide");if(x){x.remove();var a=document.querySelector(".app");if(a){a.style.transition="opacity .18s";a.style.opacity="1";setTimeout(function(){a.style.transition="";a.style.opacity="";},250);}}}
     function toMore(){try{if(typeof window.showMoreView==="function")window.showMoreView();}catch(e){}addRow();var r=document.getElementById("mbLangRow");if(r&&r.scrollIntoView)r.scrollIntoView({block:"center"});}
     var n=0,okCount=0;
