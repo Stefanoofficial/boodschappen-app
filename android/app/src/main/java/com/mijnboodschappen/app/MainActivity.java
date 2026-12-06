@@ -23,7 +23,12 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.animation.LinearInterpolator;
+import android.content.ClipData;
+import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import androidx.core.content.FileProvider;
+import java.io.File;
 import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -56,6 +61,12 @@ public class MainActivity extends Activity {
     private android.graphics.drawable.Animatable ringAnim;
     private PermissionRequest pendingPermissionRequest;
     private static final int CAMERA_PERMISSION_REQUEST = 1001;
+    // Foto kiezen (profielfoto): galerij of camera via de eigen pop-up van de app.
+    private static final int PHOTO_CAMERA_PERMISSION_REQUEST = 1003;
+    private static final int FILE_CHOOSER_REQUEST = 3001;
+    private static final int CAMERA_CAPTURE_REQUEST = 3002;
+    private ValueCallback<Uri[]> filePathCallback;
+    private Uri cameraPhotoUri;
     private static final int NOTIFICATION_PERMISSION_REQUEST = 1002;
     private static final int REMINDER_REQUEST_CODE = 2001;
     private static final String NOTIFICATION_CHANNEL_ID = "shopping_reminders";
@@ -125,6 +136,26 @@ public class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                             FileChooserParams params) {
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                filePathCallback = callback;
+                if (params != null && params.isCaptureEnabled()) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                            && checkSelfPermission(Manifest.permission.CAMERA)
+                            != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{Manifest.permission.CAMERA},
+                                PHOTO_CAMERA_PERMISSION_REQUEST);
+                    } else {
+                        openPhotoCamera();
+                    }
+                } else {
+                    openPhotoGallery();
+                }
+                return true;
+            }
+
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
                 runOnUiThread(() -> {
@@ -415,6 +446,18 @@ public class MainActivity extends Activity {
             pendingReminderTime = null;
             pendingPantryAlerts = null;
             pendingDealAlert = null;
+            return;
+        }
+
+        if (requestCode == PHOTO_CAMERA_PERMISSION_REQUEST) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openPhotoCamera();
+            } else {
+                deliverPickedPhoto(null);
+                if (webView != null) webView.evaluateJavascript(
+                        "window.mbPhotoCameraDenied&&window.mbPhotoCameraDenied()", null);
+            }
             return;
         }
 
@@ -929,6 +972,81 @@ public class MainActivity extends Activity {
         if (webView != null) {
             webView.evaluateJavascript(
                     "window.__onSystemDarkChanged&&window.__onSystemDarkChanged(" + systemDark() + ")", null);
+        }
+    }
+
+    // Galerij: op Android 13+ de fotokiezer van Android, anders de gewone bestandskiezer voor afbeeldingen.
+    private void openPhotoGallery() {
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 33) {
+            intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+        } else {
+            intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setType("image/*");
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+        }
+        try {
+            startActivityForResult(intent, FILE_CHOOSER_REQUEST);
+        } catch (Exception first) {
+            try {
+                Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+                fallback.setType("image/*");
+                fallback.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(fallback, FILE_CHOOSER_REQUEST);
+            } catch (Exception second) {
+                deliverPickedPhoto(null);
+            }
+        }
+    }
+
+    // Camera: de foto komt in een tijdelijk bestand van de app (geen kopie in de galerij).
+    private void openPhotoCamera() {
+        try {
+            File dir = new File(getCacheDir(), "camera");
+            if (!dir.exists()) dir.mkdirs();
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) f.delete();
+            File photo = new File(dir, "foto_" + System.currentTimeMillis() + ".jpg");
+            cameraPhotoUri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", photo);
+            Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, cameraPhotoUri);
+            intent.setClipData(ClipData.newRawUri("", cameraPhotoUri));
+            intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            // Hint voor de voorcamera (selfie); niet elke camera-app luistert hiernaar.
+            intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
+            intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
+            intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+            startActivityForResult(intent, CAMERA_CAPTURE_REQUEST);
+        } catch (Exception e) {
+            cameraPhotoUri = null;
+            deliverPickedPhoto(null);
+        }
+    }
+
+    private void deliverPickedPhoto(Uri[] result) {
+        if (filePathCallback != null) {
+            filePathCallback.onReceiveValue(result);
+            filePathCallback = null;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null) {
+                if (data.getData() != null) {
+                    result = new Uri[]{data.getData()};
+                } else if (data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    result = new Uri[]{data.getClipData().getItemAt(0).getUri()};
+                }
+            }
+            deliverPickedPhoto(result);
+        } else if (requestCode == CAMERA_CAPTURE_REQUEST) {
+            Uri photo = cameraPhotoUri;
+            cameraPhotoUri = null;
+            deliverPickedPhoto(resultCode == RESULT_OK && photo != null ? new Uri[]{photo} : null);
         }
     }
 
