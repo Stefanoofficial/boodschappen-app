@@ -7,7 +7,7 @@ plugins {
 def keystorePath = System.getenv("CM_KEYSTORE_PATH")
 
 // Elke upload naar Google Play heeft een hoger intern nummer nodig. De versie die
-// gebruikers zien staat bij versionName (nu 1.4.1).
+// gebruikers zien staat bij versionName (nu 1.4.2).
 def buildNumber = System.getenv("BUILD_NUMBER")
 def appVersionCode = buildNumber ? (buildNumber as int) + 10 : 3
 
@@ -21,7 +21,7 @@ android {
         targetSdk 36
 
         versionCode appVersionCode
-        versionName '1.4.1'
+        versionName '1.4.2'
     }
 
     signingConfigs {
@@ -52,6 +52,8 @@ android {
 
 dependencies {
     implementation 'androidx.core:core-splashscreen:1.0.1'
+    // FileProvider voor de camerafoto
+    implementation 'androidx.core:core:1.13.1'
     // Betalen voor Pro via Google Play
     implementation 'com.android.billingclient:billing:8.0.0'
     // Update 1.3.0: officieel review-venster van Google Play (In-App Review)
