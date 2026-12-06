@@ -8714,6 +8714,10 @@ async function manageProfilePhoto() {
   cameraInput.style.display = "none";
   fileInput.insertAdjacentElement("afterend", cameraInput);
   overlay.querySelector("#chooseProfilePhoto").addEventListener("click", () => {
+    // Alleen in de Android-app tonen we onze eigen keuze. Browsers (Chrome, Safari) tonen
+    // bij een bestandskiezer altijd hun eigen menu; dan zou je twee menu's achter elkaar krijgen.
+    const inAndroidApp = typeof window.AndroidApp !== "undefined";
+    if (!inAndroidApp) { fileInput.click(); return; }
     choosePhotoSource(src => (src === "camera" ? cameraInput : fileInput).click());
   });
   overlay.querySelector("#cancelProfilePhoto").addEventListener("click", () => closeFamilyDialog(overlay));
