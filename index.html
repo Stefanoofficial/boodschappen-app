@@ -2377,6 +2377,14 @@ body.dark-theme .familyDialogDanger { background:#b92e2e; }
   border-color:#3c7a52;
   box-shadow:0 0 0 3px rgba(60,122,82,.14);
 }
+.photoSrcList { display:flex; flex-direction:column; gap:10px; padding:4px 0 2px; }
+.photoSrcOpt { display:flex; align-items:center; gap:13px; width:100%; min-height:58px; border:0; border-radius:16px; background:rgba(63,91,69,.07); color:#1d3a27; font:inherit; font-size:15.5px; font-weight:700; padding:0 14px; text-align:left; cursor:pointer; transition:transform .12s ease, background-color .12s ease; }
+.photoSrcOpt:active { transform:scale(.98); background:rgba(63,91,69,.13); }
+.photoSrcIc { width:40px; height:40px; flex:0 0 40px; border-radius:12px; background:#14be4b; color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; }
+.photoSrcOpt > span:nth-child(2) { flex:1; }
+.photoSrcArrow { color:#9aaba0; font-size:13px; }
+body.dark-theme .photoSrcOpt { background:rgba(255,255,255,.07); color:#f1f4f1; }
+body.dark-theme .photoSrcArrow { color:#7f8c83; }
 .familyDialogActions {
   display:flex;
   gap:8px;
@@ -7329,7 +7337,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.4.1</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.4.2</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
     </div>
     <button type="button" class="familyMenuItem aboutHelpLink" onclick="showAboutHelp(event)">
@@ -8538,7 +8546,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.4.1"
+          Versie: window.__appVersion ? window.__appVersion() : "1.4.2"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -8648,6 +8656,38 @@ function __loadMyPhoto() {
     return url;
   });
 }
+// Eigen keuzemenu voor een foto: camera of galerij/bibliotheek (Nederlands en Engels).
+function choosePhotoSource(pick) {
+  const en = window.mbLang === "en";
+  const ios = document.documentElement.classList.contains("ios-device") || document.documentElement.classList.contains("platform-ios");
+  const galleryLabel = en ? (ios ? "Choose from library" : "Choose from gallery") : (ios ? "Kies uit bibliotheek" : "Kies uit galerij");
+  const overlay = familyDialogBase("fa-camera", en ? "Choose photo" : "Foto kiezen",
+    `<div class="photoSrcList">
+      <button type="button" class="photoSrcOpt" data-src="camera"><span class="photoSrcIc"><i class="fa-solid fa-camera"></i></span><span>${en ? "Take photo" : "Foto maken"}</span><i class="fa-solid fa-chevron-right photoSrcArrow"></i></button>
+      <button type="button" class="photoSrcOpt" data-src="gallery"><span class="photoSrcIc"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="9" cy="10" r="1.9" fill="#fff"/><path d="M4.5 18l5.2-5.2 3.3 3.3 2.6-2.6 4.4 4.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>${galleryLabel}</span><i class="fa-solid fa-chevron-right photoSrcArrow"></i></button>
+    </div>`,
+    `<button type="button" class="familyDialogBtn familyDialogCancel" data-src="">${en ? "Cancel" : "Annuleren"}</button>`);
+  overlay.classList.add("photoSrcDialog");
+  overlay.setAttribute("data-no-tr", "");
+  overlay.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-src]");
+    if (button) {
+      // Direct in de tik openen, anders blokkeert de browser de kiezer.
+      if (button.dataset.src) pick(button.dataset.src);
+      closeFamilyDialog(overlay);
+    } else if (event.target === overlay) {
+      closeFamilyDialog(overlay);
+    }
+  });
+}
+// Android meldt dit als de camera niet is toegestaan.
+window.mbPhotoCameraDenied = function () {
+  const en = window.mbLang === "en";
+  familyAlert(en ? "Camera not allowed" : "Camera niet toegestaan",
+    en ? "Allow the camera in your phone settings, or choose a photo from your gallery." : "Sta de camera toe bij de instellingen van je telefoon, of kies een foto uit je galerij.",
+    "fa-triangle-exclamation");
+};
+
 async function manageProfilePhoto() {
   const user = auth && auth.currentUser;
   if (!user) return;
@@ -8666,7 +8706,16 @@ async function manageProfilePhoto() {
     : `<div style="width:88px;height:88px;border-radius:50%;background:#dff5df;color:#3F5B45;display:flex;align-items:center;justify-content:center;font-size:34px"><i class="fa-solid fa-user"></i></div>`;
   const overlay = familyDialogBase("fa-camera", "Profielfoto", `<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 14px"><div id="profilePhotoPreview">${preview}</div><div class="familyDialogText" style="text-align:center">Kies een foto uit je telefoon. De foto wordt verkleind opgeslagen en is zichtbaar voor leden van je familie.</div><input id="profilePhotoFile" type="file" accept="image/jpeg,image/png,image/webp" style="display:none"><button type="button" class="familyDialogBtn familyDialogPrimary" id="chooseProfilePhoto">Foto kiezen</button></div>`, `<button type="button" class="familyDialogBtn familyDialogCancel" id="cancelProfilePhoto">Sluiten</button>${photoURL ? '<button type="button" class="familyDialogBtn familyDialogRemove" id="removeProfilePhoto">Verwijderen</button>' : ''}`);
   const fileInput = overlay.querySelector("#profilePhotoFile");
-  overlay.querySelector("#chooseProfilePhoto").addEventListener("click", () => fileInput.click());
+  // Aparte invoer voor de camera; de gewone invoer opent de galerij.
+  const cameraInput = document.createElement("input");
+  cameraInput.type = "file";
+  cameraInput.accept = "image/*";
+  cameraInput.setAttribute("capture", "user");
+  cameraInput.style.display = "none";
+  fileInput.insertAdjacentElement("afterend", cameraInput);
+  overlay.querySelector("#chooseProfilePhoto").addEventListener("click", () => {
+    choosePhotoSource(src => (src === "camera" ? cameraInput : fileInput).click());
+  });
   overlay.querySelector("#cancelProfilePhoto").addEventListener("click", () => closeFamilyDialog(overlay));
 
   // Convert the selected image to a small JPEG data URL so Firebase Storage is not required.
@@ -8696,7 +8745,7 @@ async function manageProfilePhoto() {
     return canvas.toDataURL("image/jpeg", 0.68);
   }
 
-  fileInput.addEventListener("change", async () => {
+  const handlePickedPhoto = async (fileInput) => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
     if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type)) {
@@ -8742,7 +8791,9 @@ async function manageProfilePhoto() {
     } finally {
       fileInput.value = "";
     }
-  });
+  };
+  fileInput.addEventListener("change", () => handlePickedPhoto(fileInput));
+  cameraInput.addEventListener("change", () => handlePickedPhoto(cameraInput));
 
   const removeButton = overlay.querySelector("#removeProfilePhoto");
   if (removeButton) removeButton.addEventListener("click", async () => {
@@ -20003,7 +20054,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.4.1";
+  var WEB_VERSION="1.4.2";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
