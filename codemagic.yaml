@@ -61,6 +61,16 @@ workflows:
           mkdir -p android/app/src/main/res/mipmap-xhdpi
           mkdir -p android/app/src/main/res/mipmap-xxhdpi
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android/app/src/main/res/xml
+
+          echo "=== FILEPROVIDER (camerafoto profielfoto) ==="
+          cat > android/app/src/main/res/xml/file_paths.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <cache-path name="camera" path="camera/" />
+          </paths>
+          EOF
+          test -f android/app/src/main/res/xml/file_paths.xml
 
           echo "=== PREPARE CUSTOM SPLASH ==="
           cp splash_icon.png android/app/src/main/res/drawable/splash_icon.png
