@@ -22530,8 +22530,9 @@ body.dark-theme .mbMsgDialog .mbMsgText{color:#d6e3d9}body.dark-theme .mbMsgDial
         }
         closeFamilyDialog(ov);return;
       }
-      if(e.target===ov)closeFamilyDialog(ov);
-    });
+      // Een tik naast deze pop-up doet niets: alleen de knoppen of het kruisje sluiten hem.
+      if(e.target===ov){e.preventDefault();e.stopPropagation();}
+    },true);
   }
   function check(){
     if(busy)return;busy=true;
