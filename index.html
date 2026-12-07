@@ -7337,7 +7337,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.4.2</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.5.0</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
     </div>
     <button type="button" class="familyMenuItem aboutHelpLink" onclick="showAboutHelp(event)">
@@ -8546,7 +8546,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.4.2"
+          Versie: window.__appVersion ? window.__appVersion() : "1.5.0"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -19120,6 +19120,19 @@ body.dark-theme .dealFolderBtn{background:#202923;border-color:#38453b;color:#9f
       if(!map[k]){map[k]={items:[],key:k};out.push(map[k]);}
       map[k].items.push(p);
     });
+    // Eén actie van de winkel met producten uit verschillende afdelingen (bijv. "De Ruijter of Karvan Cévitam":
+    // hagelslag en siroop) splitsen we per afdeling. Anders staat hagelslag bij Drinken.
+    // Soorten zonder duidelijke afdeling ("overig") gaan mee met de grootste groep.
+    out=[].concat.apply([],out.map(function(b){
+      if(b.key.indexOf("pg|")!==0||b.items.length<2)return [b];
+      var by={},order=[];
+      b.items.forEach(function(x){var g=aisleKey(x);if(!by[g]){by[g]=[];order.push(g);}by[g].push(x);});
+      var real=order.filter(function(g){return g!=="overig";});
+      if(real.length<2)return [b];
+      real.sort(function(a,c){return by[c].length-by[a].length;});
+      if(by.overig)by[real[0]]=by[real[0]].concat(by.overig);
+      return real.map(function(g){return {items:by[g],key:b.key+"|"+g};});
+    }));
     out.forEach(function(b){
       var r=b.items[0];b.rep=r;
       // Groep van de actie = de categorie waar de meeste soorten in vallen.
@@ -20058,7 +20071,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.4.2";
+  var WEB_VERSION="1.5.0";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
@@ -21017,6 +21030,22 @@ body.dark-theme .mbDoneHead{background:#202923;color:#cfe3d4}
   var B="(^|[^a-z])",E="([^a-z]|$)";
   function W(words){return new RegExp(B+"("+words+")"+E);}
   var RULES=[
+    // Broodbeleg dat winkels soms bij drinken of snoep zetten: alle soorten hagel, vlokken, muisjes, pasta's en De Ruijter.
+    // Gaat voor alles behalve non-food, zodat hagelslag nooit bij Drinken komt.
+    [4,{test:function(n){
+      if(/(pepernoten|kruidnoten|speculaas|chocoladeletter|letter|koek|reep|repen|\bbar\b|(^|[^a-z])ijs([^a-z]|$)|saus|drink|drank|chocolademelk|smoothie|yoghurt|kwark|vla|zeep|was|kat|hond)/.test(n))return false;
+      return /(hagel(slag)?|vlokken|muisjes|schuddebuikjes|chocopasta|chocoladepasta|hazelnootpasta|penotti|pindakaas|appelstroop|sandwichspread|(^|[^a-z])jam([^a-z]|$)|de ruijter|venz|duo penotti|nutella)/.test(n);}},2],
+    // Hoestsiroop is verzorging, chocoladeletters zijn snoep, fruit op siroop is houdbaar (niet drinken).
+    [9,{test:function(n){return /(hoest|keel)(siroop|drank|pastilles?)/.test(n);}},1],
+    [6,{test:function(n){return /(chocolade ?letter|letter (melk|puur|wit)|banketletter|chocoladeletter)/.test(n);}},2],
+    [5,{test:function(n){return /(op (lichte )?siroop|op sap|op water|in blik)/.test(n)&&/(perzik|ananas|mandarijn|peer|peren|abrikoz|kers|fruitcocktail|fruit|lychee)/.test(n);}},2],
+    // Beschuit en Chocomel/Fristi: vaste plek, wat de winkel ook zegt.
+    [1,{test:function(n){return /beschuit/.test(n)&&!/(hagel|muisjes|beleg)/.test(n);}},2],
+    [3,{test:function(n){return /(chocomel|fristi|chocolademelk)/.test(n)&&!/(hagel|vlokken|pasta|reep|koek)/.test(n);}},2],
+    // Siroop en limonade horen bij Drinken, ook als er een fruitsoort in de naam staat ("Karvan Cévitam Aardbei").
+    [7,{test:function(n){
+      if(/(hoest|keel|op (lichte )?siroop|op sap|siroopwafel|stroopwafel|pannenkoek|wafel|hagel|vlokken|pasta)/.test(n))return false;
+      return /(karvan|c[eé]vitam|(^|[^a-z])siroop|limonadesiroop|ranja|roosvicee|diksap|teisseire|slimpie)/.test(n);}},2],
     // Baby: merken en leeftijden ("8+ maanden", "12m/36m") winnen van groente, vlees of zuivel.
     [11,{test:function(n){if(/wasverzachter|wasmiddel|wasparfum|robijn|dry wash/.test(n))return false;return /(olvarit|ella'?s kitchen|de kleine keuken|bambix|covelt|dixap|nutrilon|zwitsal|na[iï]f baby|water ?wipes|pyjamapapje|yogolino|little steps|nestl[eé] (baby|junior)|babyvoeding|baby ?(brekkie|biscuit|cereals|koekjes)|drinkpapje|peutermelk|dreumesmelk|kindermelk|opvolgmelk)/.test(n)||!/(kaas|comt[eé]|gouda|belegen|gerijpt|rijping|jaar oud)/.test(n)&&/\d+ ?\+? ?(maanden|months|mnd)|\d+m\d+|\d+ ?\+? ?mnd|\d+ ?m ?\+|\d+m ?[-\/] ?\d+m|vanaf \d+ maanden/.test(n);}},1],
     // Spullen die geen eten zijn: pannen, bewaarblikken, lampjes, spellen.
@@ -22440,6 +22469,100 @@ body.dark-theme .mbFdHint{background:#3a3019;border-color:#5a4a20;color:#f0d68a}
     set(K_ROUNDS,String((parseInt(get(K_ROUNDS)||"0",10)||0)+1));
     maybeAsk();
   },true);
+})();
+</script>
+<style id="mbMakerMsgCss">
+.mbMsgDialog .familyDialogIcon{background:#e3f6e8!important;font-size:22px}
+.mbMsgDialog .mbMsgFrom{display:block;font-size:12.5px;font-weight:600;color:#6b7d71;margin-top:2px}
+.mbMsgDialog .mbMsgText{font-size:15px;line-height:1.5;color:#33463a;text-align:left;white-space:normal}
+.mbMsgDialog .familyDialogActions{flex-direction:column;align-items:stretch;gap:9px}
+.mbMsgDialog .familyDialogActions .familyDialogBtn{width:100%;min-height:48px}
+body.dark-theme .mbMsgDialog .mbMsgText{color:#d6e3d9}body.dark-theme .mbMsgDialog .familyDialogIcon{background:#2c3b31!important}
+</style>
+<script id="mbMakerMsg">
+/* Update 1.5.0: "Bericht van de maker".
+   Stefano zet in Firebase (Realtime Database) onder config/appMessage een bericht klaar
+   (config mag iedere ingelogde gebruiker lezen; alleen de console kan het aanpassen):
+     active (true/false), id (naam van het bericht), title_nl, text_nl, title_en, text_en,
+     button ("review" | "ok" | "link") en eventueel link (een https-adres bij button "link").
+   - Iedere telefoon ziet een bericht (per id) maar EEN keer.
+   - Review-berichten alleen in de Android-app (niet op iPhone of in de browser); nieuws ziet iedereen.
+   - Niet op de eerste dag van gebruik, niet tijdens de rondleiding of als er al een pop-up open staat.
+   - Review-berichten: maar een keer per gebruiker een vraag om een review. Heeft de app het
+     reviewvenster van Google al gevraagd, dan slaan we het over; tonen we het bericht, dan vraagt
+     de app daarna niet meer om het venster van Google (zelfde sleutel mbReviewAsked). */
+(function(){
+  var K_FIRST="mbFirstUse",K_ASKED="mbReviewAsked",SEEN="mbMsgSeen_",tries=0,busy=false;
+  // Testmodus voor de maker: adres eindigt op ?testbericht -> bericht altijd tonen (ook op iPhone, eerste dag of al gezien).
+  var TEST=/[?&#]testbericht\b/i.test(String(location.search)+String(location.hash));
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function busyScreen(){
+    if(document.getElementById("mbTour"))return true;
+    if(document.querySelector(".familyDialogOverlay"))return true;
+    if(document.getElementById("mbLangSpin"))return true;
+    var app=document.querySelector(".app");if(app&&getComputedStyle(app).visibility==="hidden")return true;
+    return false;
+  }
+  function show(m,test){
+    var en=window.mbLang==="en",id=String(m.id);
+    var title=String((en?m.title_en:m.title_nl)||m.title_nl||m.title_en||"").replace(/\\n/g," ").trim();
+    var text=String((en?m.text_en:m.text_nl)||m.text_nl||m.text_en||"").trim();
+    if(!title&&!text)return;
+    var kind=String(m.button||"ok").toLowerCase();
+    var link=String(m.link||"");if(kind==="link"&&!/^https:\/\//i.test(link))kind="ok";
+    var main=kind==="review"?(en?"⭐ Write a review":"⭐ Review schrijven"):kind==="link"?(en?"View":"Bekijken"):(en?"OK":"Oké");
+    var later=en?"Later":"Later";
+    if(!test){set(SEEN+id,String(Date.now()));if(kind==="review")set(K_ASKED,String(Date.now()));}
+    var body='<div class="mbMsgText">'+esc(text.replace(/\\n/g,"\n")).replace(/\n/g,"<br>")+'</div>';
+    var btns='<button type="button" class="familyDialogBtn familyDialogPrimary" data-mbmsg="main">'+esc(main)+'</button>'+
+      (kind==="ok"?'':'<button type="button" class="familyDialogBtn familyDialogCancel" data-mbmsg="later">'+esc(later)+'</button>');
+    var ov=familyDialogBase("fa-heart",esc(title)+'<span class="mbMsgFrom">'+(en?"Message from the maker":"Bericht van de maker")+'</span>',body,btns);
+    ov.classList.add("mbMsgDialog");ov.setAttribute("data-no-tr","");
+    try{var ic=ov.querySelector(".familyDialogIcon");if(ic)ic.innerHTML='<span style="font-family:\'Noto Color Emoji\',sans-serif">💚</span>';}catch(e){}
+    ov.addEventListener("click",function(e){
+      var b=e.target.closest&&e.target.closest("[data-mbmsg]");
+      if(b){
+        if(b.getAttribute("data-mbmsg")==="main"){
+          if(kind==="review"&&window.mbRateApp)window.mbRateApp();
+          else if(kind==="link"){try{window.open(link,"_blank");}catch(_){}}
+        }
+        closeFamilyDialog(ov);return;
+      }
+      if(e.target===ov)closeFamilyDialog(ov);
+    });
+  }
+  function check(){
+    if(busy)return;busy=true;
+    try{
+      var first=parseInt(get(K_FIRST)||"0",10)||Date.now();
+      if(!TEST&&Date.now()-first<24*3600*1000){busy=false;return;}          // eerste dag: nog niet
+      if(typeof firebase==="undefined"||!firebase.database){busy=false;return;}
+      firebase.database().ref("config/appMessage").once("value").then(function(snap){
+        busy=false;var m=snap&&snap.val&&snap.val();
+        if(!m||!m.id)return;
+        if(TEST){show(m,true);return;}
+        if(m.active!==true)return;
+        if(get(SEEN+String(m.id)))return;
+        var isReview=String(m.button||"").toLowerCase()==="review";
+        // Review-berichten alleen in de Android-app: op iPhone of in de browser kun je geen review in Google Play schrijven.
+        if(isReview&&typeof window.AndroidApp==="undefined")return;
+        if(isReview&&get(K_ASKED))return;   // al om review gevraagd
+        if(busyScreen()){if(++tries<6)setTimeout(check,20000);return;}            // later nog eens proberen
+        show(m);
+      }).catch(function(){busy=false;});
+    }catch(e){busy=false;}
+  }
+  function start(){
+    try{
+      if(typeof auth!=="undefined"&&auth&&auth.onAuthStateChanged){
+        auth.onAuthStateChanged(function(u){if(u){tries=0;setTimeout(check,2500);}});
+      }
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(start,500);});else setTimeout(start,500);
+  window.__mbMakerMsgTest=function(m){show(m);};
 })();
 </script>
 <script id="mbI18n">
