@@ -52,6 +52,15 @@ workflows:
 
           echo "index.html copied."
 
+          echo "=== FIREBASE IN DE APP (update 1.5.1) ==="
+          FB_V="12.18.0"
+          mkdir -p android/app/src/main/assets/firebase
+          for f in firebase-app-compat.js firebase-auth-compat.js firebase-database-compat.js; do
+            curl -fsSL --retry 3 -o "android/app/src/main/assets/firebase/$f" "https://www.gstatic.com/firebasejs/$FB_V/$f"
+            test -s "android/app/src/main/assets/firebase/$f"
+          done
+          ls -la android/app/src/main/assets/firebase
+
           echo "=== PREPARE RESOURCE DIRECTORIES ==="
           mkdir -p android/app/src/main/res/drawable
           mkdir -p android/app/src/main/res/values
