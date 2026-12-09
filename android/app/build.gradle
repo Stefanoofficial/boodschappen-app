@@ -7,7 +7,7 @@ plugins {
 def keystorePath = System.getenv("CM_KEYSTORE_PATH")
 
 // Elke upload naar Google Play heeft een hoger intern nummer nodig. De versie die
-// gebruikers zien staat bij versionName (nu 1.5.0).
+// gebruikers zien staat bij versionName (nu 1.5.1).
 def buildNumber = System.getenv("BUILD_NUMBER")
 def appVersionCode = buildNumber ? (buildNumber as int) + 10 : 3
 
@@ -21,7 +21,7 @@ android {
         targetSdk 36
 
         versionCode appVersionCode
-        versionName '1.5.0'
+        versionName '1.5.1'
     }
 
     signingConfigs {
