@@ -1030,6 +1030,26 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Update 1.5.1: op de achtergrond de timers van de app stilzetten (scheelt batterij),
+    // bij terugkomen weer aanzetten.
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (webView != null) {
+            webView.onPause();
+            webView.pauseTimers();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.resumeTimers();
+            webView.onResume();
+        }
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
