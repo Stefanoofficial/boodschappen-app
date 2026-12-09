@@ -104,7 +104,12 @@ workflows:
           PY
 
           cp android_system_splash_icon.png android/app/src/main/res/drawable/android_system_splash_icon.png
-          cp icon-512-maskable.png android/app/src/main/res/drawable/ic_launcher_foreground.png
+          # App-icoon op de telefoon. Kerstperiode: icon-kerst-maskable.png.
+          # Vanaf januari weer: LAUNCHER_ICON=icon-512-maskable.png
+          LAUNCHER_ICON=icon-kerst-maskable.png
+          test -f "$LAUNCHER_ICON" || LAUNCHER_ICON=icon-512-maskable.png
+          echo "App-icoon: $LAUNCHER_ICON"
+          cp "$LAUNCHER_ICON" android/app/src/main/res/drawable/ic_launcher_foreground.png
 
           echo "=== PREPARE SPLASH RING (soepele animatie) ==="
           cat > android/app/src/main/res/drawable/splash_ring_anim.xml <<'EOF'
@@ -212,9 +217,9 @@ workflows:
 
           echo "=== PREPARE LAUNCHER ICONS ==="
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            cp icon-512-maskable.png \
+            cp "$LAUNCHER_ICON" \
               "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
-            cp icon-512-maskable.png \
+            cp "$LAUNCHER_ICON" \
               "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
           done
 
