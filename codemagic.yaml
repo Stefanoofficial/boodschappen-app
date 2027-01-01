@@ -104,9 +104,9 @@ workflows:
           PY
 
           cp android_system_splash_icon.png android/app/src/main/res/drawable/android_system_splash_icon.png
-          # App-icoon op de telefoon. Kerstperiode: icon-kerst-maskable.png.
-          # Vanaf januari weer: LAUNCHER_ICON=icon-512-maskable.png
-          LAUNCHER_ICON=icon-kerst-maskable.png
+          # App-icoon op de telefoon. Het gewone icoon (update 1.5.3, januari).
+          # Kerstperiode: LAUNCHER_ICON=icon-kerst-maskable.png
+          LAUNCHER_ICON=icon-512-maskable.png
           test -f "$LAUNCHER_ICON" || LAUNCHER_ICON=icon-512-maskable.png
           echo "App-icoon: $LAUNCHER_ICON"
           cp "$LAUNCHER_ICON" android/app/src/main/res/drawable/ic_launcher_foreground.png
