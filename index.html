@@ -7379,7 +7379,7 @@ window.MB_COMPARE_ON=false;if(!window.MB_COMPARE_ON)document.documentElement.cla
     <div class="familyMenuSubTitle">APP-INFORMATIE</div>
     <div class="aboutInfoCard">
       <div class="aboutInfoTitle"><i class="fa-solid fa-cart-shopping"></i> Mijn Boodschappen</div>
-      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.5.2</div>
+      <div class="aboutInfoVersion" id="aboutAppVersion">Versie 1.5.3</div>
       <p>Plan je boodschappen, zie de aanbiedingen en doe het samen met je gezin.</p>
       <p class="aboutMaker">Gemaakt door SG Appworks, een kleine Nederlandse app-maker. Heb je een idee of loopt er iets mis? Laat het weten via <b>Meer → Feedback geven</b>.</p>
     </div>
@@ -8592,7 +8592,7 @@ async function shareFeedback(event) {
           Naam: naam || "(onbekend)",
           "E-mail": (u && u.email) || "(niet ingelogd)",
           Apparaat: platform,
-          Versie: window.__appVersion ? window.__appVersion() : "1.5.2"
+          Versie: window.__appVersion ? window.__appVersion() : "1.5.3"
         };
         if (u && u.email) body._replyto = u.email;
         return body;
@@ -20159,7 +20159,7 @@ body:not(.logged-in) #mbNet{display:none}
 /* Versienummer van de app. In de Android-app komt het uit Google Play (build.gradle);
    op de website (iPhone) staat het hieronder. Bij een nieuwe versie alleen deze regel en build.gradle aanpassen. */
 (function(){
-  var WEB_VERSION="1.5.2";
+  var WEB_VERSION="1.5.3";
   window.__appVersion=function(){
     try{if(window.AndroidApp&&typeof window.AndroidApp.appVersion==="function"){var v=String(window.AndroidApp.appVersion()||"").trim();if(v)return v;}}catch(_){}
     return WEB_VERSION;
